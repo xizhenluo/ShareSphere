@@ -7,6 +7,7 @@ export default {
         id: "",
         username: "",
         photo: "",
+        email: "",
         token: "",
         is_login: false,
         is_admin: false,
@@ -19,6 +20,7 @@ export default {
             state.id = user.id;
             state.username = user.username;
             state.photo = user.photo;
+            state.email = user.email;
             state.is_login = user.is_login;
         },
         updateAdmin(state, is_admin) { //更改用户管理员身份
@@ -31,6 +33,7 @@ export default {
             state.id = "";
             state.username = "";
             state.photo = "";
+            state.email = "";
             state.token = "";
             state.is_login = false;
             state.is_admin = false;
@@ -48,7 +51,7 @@ export default {
                 success(resp) {
                     if (resp.error_message === "success") {
                         localStorage.setItem("jwt_token", resp.token);
-                        localStorage.setItem("is_admin", resp.is_admin)
+                        localStorage.setItem("is_admin", resp.is_admin);
                         context.commit("updateToken", resp.token);
                         context.commit("updateAdmin", resp.is_admin);
                         data.success(resp);

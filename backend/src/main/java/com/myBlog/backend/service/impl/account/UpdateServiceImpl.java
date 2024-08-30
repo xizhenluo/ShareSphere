@@ -12,8 +12,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 @Service
 public class UpdateServiceImpl implements UpdateService {
@@ -36,7 +36,6 @@ public class UpdateServiceImpl implements UpdateService {
         String newPassword = data.get("newPassword");
         String confirmPassword = data.get("confirmPassword");
         String newPhoto = data.get("newPhoto");
-        boolean isAdmin = data.get("isAdmin").equals("true");
         String newEmail = data.get("newEmail");
 
         Map<String, String> map = new HashMap<>();
@@ -51,9 +50,9 @@ public class UpdateServiceImpl implements UpdateService {
             return map;
         }
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("user_name", newUsername);
-        List<User> users = userMapper.selectList(queryWrapper);
-        if (!users.isEmpty()) {
+        queryWrapper.eq("username", newUsername);
+        User sameNameUser = userMapper.selectOne(queryWrapper);
+        if (sameNameUser != null && !Objects.equals(sameNameUser.getId(), user.getId())) {
             map.put("error_message", "用户名已存在");
             return map;
         }
@@ -90,7 +89,8 @@ public class UpdateServiceImpl implements UpdateService {
 
         String encodedPassword = passwordEncoder.encode(newPassword);
 
-        User newUser = new User(user.getId(), newUsername, newPhoto, encodedPassword, isAdmin, newEmail);
+        User newUser = new User(user.getId(), newUsername, newPhoto, encodedPassword, user.getIsAdmin(), newEmail);
+        userMapper.updateById(newUser);
 
         map.put("error_message", "success");
         return map;
