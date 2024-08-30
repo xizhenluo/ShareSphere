@@ -1,0 +1,98 @@
+package com.myBlog.backend.service.impl.account;
+
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.myBlog.backend.mapper.UserMapper;
+import com.myBlog.backend.pojo.User;
+import com.myBlog.backend.service.account.UpdateService;
+import com.myBlog.backend.service.impl.utils.UserDetailsImpl;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+@Service
+public class UpdateServiceImpl implements UpdateService {
+
+    @Autowired
+    private UserMapper userMapper; // 涉及对数据库的修改，因此要注入mapper
+
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
+    // 用户信息修改接口只提供updateInfo()方法，接受需要修改的数据，修改数据库后返回成功信息给客户端
+    @Override
+    public Map<String, String> updateInfo(Map<String, String> data) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+
+        String newUsername = data.get("newUsername");
+        String newPassword = data.get("newPassword");
+        String confirmPassword = data.get("confirmPassword");
+        String newPhoto = data.get("newPhoto");
+        boolean isAdmin = data.get("isAdmin").equals("true");
+        String newEmail = data.get("newEmail");
+
+        Map<String, String> map = new HashMap<>();
+
+        if (newUsername == null) {
+            map.put("error_message", "用户名不能为空");
+            return map;
+        }
+        newUsername = newUsername.trim();
+        if (newUsername.isEmpty()) {
+            map.put("error_message", "用户名不能为空");
+            return map;
+        }
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("user_name", newUsername);
+        List<User> users = userMapper.selectList(queryWrapper);
+        if (!users.isEmpty()) {
+            map.put("error_message", "用户名已存在");
+            return map;
+        }
+
+
+        if (newPassword == null || newPassword.isEmpty() || confirmPassword == null || confirmPassword.isEmpty()) {
+            map.put("error_message", "密码不能为空");
+            return map;
+        }
+        if (newUsername.length() > 100) {
+            map.put("error_message", "用户名不能超出100个字");
+            return map;
+        }
+        if (newPassword.length() > 30 || confirmPassword.length() > 30) {
+            map.put("error_message", "密码长度不能超出30个字符");
+            return map;
+        }
+        if (!newPassword.equals(confirmPassword)) {
+            map.put("error_message", "两次输入的密码不一致");
+            return map;
+        }
+
+
+
+
+
+        if (newEmail == null || newEmail.isEmpty()) {
+            newEmail = "该用户未绑定邮箱";
+        }
+
+        if (newPhoto == null || newPhoto.isEmpty()) {
+            newPhoto = "https://cdn.acwing.com/media/article/image/2022/08/09/1_1db2488f17-anonymous.png";
+        }
+
+        String encodedPassword = passwordEncoder.encode(newPassword);
+
+        User newUser = new User(user.getId(), newUsername, newPhoto, encodedPassword, isAdmin, newEmail);
+
+        map.put("error_message", "success");
+        return map;
+    }
+}
