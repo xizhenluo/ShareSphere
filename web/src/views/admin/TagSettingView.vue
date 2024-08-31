@@ -9,7 +9,6 @@
 import ContentField from '../../components/ContentField.vue'
 
 export default {
-  name: 'TagSettingView',
   components: {
     ContentField,
   }

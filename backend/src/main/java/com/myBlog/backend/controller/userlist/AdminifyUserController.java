@@ -20,7 +20,7 @@ public class AdminifyUserController {
         return adminifyUserService.adminifyUser(data);
     }
 
-    @PostMapping("/userlist/deadminify")
+    @PostMapping("/userlist/deadminify/")
     public Map<String, String> deadminifyUser(@RequestParam Map<String, String> data) {
         return adminifyUserService.deadminifyUser(data);
     }

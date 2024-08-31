@@ -13,6 +13,8 @@ import TagSettingView from '../views/admin/TagSettingView.vue'
 
 import NewContentView from '../views/user/NewContentView.vue'
 import NoticeboardView from '../views/user/NoticeboardView.vue'
+import CreateNoticeView from '../views/admin/CreateNoticeView.vue'
+import NoteView from '../views/user/NoteView.vue'
 import BlogsView from '../views/user/BlogsView.vue'
 import PostView from '../views/user/PostView.vue'
 import ReadingView from '../views/user/ReadingView.vue'
@@ -65,6 +67,22 @@ const routes = [
     path: '/noticeboard/',
     name: 'noticeboard',
     component: NoticeboardView,
+    meta: {
+      requestAuth: true,
+    },
+  },
+  {// 发布公告
+    path: '/noticeboard/post/',
+    name: 'post-note',
+    component: CreateNoticeView,
+    meta: {
+      requestAuth: true,
+    },
+  },
+  {// 公告详情
+    path: '/noticeboard/note/',
+    name: 'note',
+    component: NoteView,
     meta: {
       requestAuth: true,
     },
