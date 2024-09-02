@@ -13,7 +13,7 @@ import java.util.Map;
 @CrossOrigin
 public class InfoNoticeController {
     @Autowired
-    InfoNoticeService infoNoticeService;
+    private InfoNoticeService infoNoticeService;
 
     @GetMapping("/noticeboard/info/")
     public Map<String, String> getInfoNotice(@RequestParam Map<String, String> data) {

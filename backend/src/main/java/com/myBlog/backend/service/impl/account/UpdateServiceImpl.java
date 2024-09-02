@@ -24,7 +24,42 @@ public class UpdateServiceImpl implements UpdateService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    // 用户信息修改接口只提供updateInfo()方法，接受需要修改的数据，修改数据库后返回成功信息给客户端
+    // 用户信息修改接口提供updateInfo()方法和updatePassword()方法，接受需要修改的数据，修改数据库后返回成功信息给客户端
+    @Override
+    public Map<String, String> updatePassword(Map<String, String> data) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+
+        String newPassword = data.get("newPassword");
+        String confirmPassword = data.get("confirmPassword");
+
+        Map<String, String> map = new HashMap<>();
+
+        if (newPassword == null || newPassword.isEmpty() || confirmPassword == null || confirmPassword.isEmpty()) {
+            map.put("error_message", "密码不能为空");
+            return map;
+        }
+        if (newPassword.length() > 30 || confirmPassword.length() > 30) {
+            map.put("error_message", "密码长度不能超出30个字符");
+            return map;
+        }
+        if (!newPassword.equals(confirmPassword)) {
+            map.put("error_message", "两次输入的密码不一致");
+            return map;
+        }
+
+        String encodedPassword = passwordEncoder.encode(newPassword);
+
+        User newUser = new User(user.getId(), user.getUsername(), user.getPhoto(), encodedPassword, user.getIsAdmin(), user.getEmail());
+        userMapper.updateById(newUser);
+
+        map.put("error_message", "success");
+        return map;
+    }
+
+
     @Override
     public Map<String, String> updateInfo(Map<String, String> data) {
         UsernamePasswordAuthenticationToken authenticationToken =
@@ -33,8 +68,6 @@ public class UpdateServiceImpl implements UpdateService {
         User user = loginUser.getUser();
 
         String newUsername = data.get("newUsername");
-        String newPassword = data.get("newPassword");
-        String confirmPassword = data.get("confirmPassword");
         String newPhoto = data.get("newPhoto");
         String newEmail = data.get("newEmail");
 
@@ -57,28 +90,6 @@ public class UpdateServiceImpl implements UpdateService {
             return map;
         }
 
-
-        if (newPassword == null || newPassword.isEmpty() || confirmPassword == null || confirmPassword.isEmpty()) {
-            map.put("error_message", "密码不能为空");
-            return map;
-        }
-        if (newUsername.length() > 100) {
-            map.put("error_message", "用户名不能超出100个字");
-            return map;
-        }
-        if (newPassword.length() > 30 || confirmPassword.length() > 30) {
-            map.put("error_message", "密码长度不能超出30个字符");
-            return map;
-        }
-        if (!newPassword.equals(confirmPassword)) {
-            map.put("error_message", "两次输入的密码不一致");
-            return map;
-        }
-
-
-
-
-
         if (newEmail == null || newEmail.isEmpty()) {
             newEmail = "该用户未绑定邮箱";
         }
@@ -87,9 +98,7 @@ public class UpdateServiceImpl implements UpdateService {
             newPhoto = "https://cdn.acwing.com/media/article/image/2022/08/09/1_1db2488f17-anonymous.png";
         }
 
-        String encodedPassword = passwordEncoder.encode(newPassword);
-
-        User newUser = new User(user.getId(), newUsername, newPhoto, encodedPassword, user.getIsAdmin(), newEmail);
+        User newUser = new User(user.getId(), newUsername, newPhoto, user.getPassword(), user.getIsAdmin(), newEmail);
         userMapper.updateById(newUser);
 
         map.put("error_message", "success");

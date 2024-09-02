@@ -16,7 +16,7 @@ import java.util.List;
 public class GetUserlistServiceImpl implements GetUserlistService {
 
     @Autowired
-    UserMapper userMapper;
+    private UserMapper userMapper;
 
     @Override
     public List<User> getUserlist() {

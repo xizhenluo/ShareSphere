@@ -13,7 +13,7 @@ import java.util.List;
 @CrossOrigin
 public class GetUserlistController {
     @Autowired
-    GetUserlistService getUserlistService;
+    private GetUserlistService getUserlistService;
 
     @GetMapping("/userlist/get/")
     public List<User> getUserlist() {

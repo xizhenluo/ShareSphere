@@ -39,6 +39,7 @@
                                     <p>确认要删除该公告吗？</p>
                                   </div>
                                   <div class="modal-footer">
+                                    <div class="error-message">{{ note.error_message }}</div>
                                     <button type="button" class="btn btn-primary" @click="removeNotice(note)">确定删除</button>
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" @click="getlist">手滑了</button>
                                   </div>
@@ -80,11 +81,7 @@
           },
           success(resp) {
             notes.value = resp;
-            console.log(resp);
           },
-          error(resp) {
-            console.log(resp);
-          }
         })
       };
       getlist();
@@ -103,9 +100,8 @@
               if (resp.error_message === "success") {
                   Modal.getInstance('#remove-note-' + note.id).hide(); //关闭悬浮窗
                   getlist();
-                  console.log(resp);
               } else {
-                console.log(resp);
+                note.error_message = resp.error_message;
               }
           }
         })
@@ -130,15 +126,9 @@
                 content: resp.content,
                 createtime: resp.create_time,
               });
-              console.log(resp);
               router.push({name: 'note'});
-            } else {
-              console.log(resp);
             }
           },
-          error(resp) {
-            console.log(resp);
-          }
         })
       };
 
@@ -162,5 +152,8 @@
     width: 80vw; /* 60%的浏览器宽度 */ /* 注意这是在css中，所以必须带分号; */
     height: 70vh;
     margin: 30px auto; /* 距离上边距40px，auto左右居中 */
+  }
+  div.error-message {
+    color: red;
   }
 </style>

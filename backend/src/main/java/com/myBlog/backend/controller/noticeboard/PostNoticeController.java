@@ -13,7 +13,7 @@ import java.util.Map;
 @CrossOrigin
 public class PostNoticeController {
     @Autowired
-    PostNoticeService postNoticeService;
+    private PostNoticeService postNoticeService;
 
     @PostMapping("/noticeboard/post/")
     public Map<String, String> postNotice(@RequestParam Map<String, String> data) {

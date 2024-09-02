@@ -18,6 +18,7 @@
                   <div class="card-header">
                     <span style="font-size: 130%;">个人信息</span>
                     <button type="button" class="btn btn-primary float-end" data-bs-toggle="modal" data-bs-target="#update-info">修改信息</button>
+                    <button type="button" class="btn btn-success float-end" style="margin-right: 20px;" data-bs-toggle="modal" data-bs-target="#update-password">修改密码</button>
 
                     <div class="modal fade" id="update-info" tabindex="-1">
                     <div class="modal-dialog modal-xl">
@@ -30,14 +31,6 @@
                             <div class="mb-3">
                                 <label for="update-username" class="form-label">昵称</label>
                                 <input v-model="info.username" type="text" class="form-control" id="update-username" placeholder="请输入新的昵称">
-                            </div>
-                            <div class="mb-3">
-                                <label for="update-password" class="form-label">密码</label>
-                                <input v-model="info.password" type="password" class="form-control" id="update-password" placeholder="请输入新的密码">
-                            </div>
-                            <div class="mb-3">
-                                <label for="update-confirmPassword" class="form-label">确认密码</label>
-                                <input v-model="info.confirmPassword" type="password" class="form-control" id="update-confirmPassword" placeholder="请再次输入密码">
                             </div>
                             <div class="mb-3">
                                 <label for="update-photo" class="form-label">头像</label>
@@ -56,6 +49,33 @@
                         </div>
                     </div>
                     </div>
+
+                    <div class="modal fade" id="update-password" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-5">修改密码</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <div class="mb-3">
+                                <label for="update-password" class="form-label">新密码</label>
+                                <input v-model="info.password" type="password" class="form-control" id="update-password" placeholder="请输入新的密码">
+                            </div>
+                            <div class="mb-3">
+                                <label for="update-confirmPassword" class="form-label">确认密码</label>
+                                <input v-model="info.confirmPassword" type="password" class="form-control" id="update-confirmPassword" placeholder="请再次输入密码">
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <div class="error-message">{{ info.error_message }}</div>
+                            <button type="button" class="btn btn-primary" @click="updatePassword(info)">确认修改</button>
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" @click="getInfo">取消</button> <!--取消按钮绑定刷新函数，否则即使取消，前端也会留下修改草稿-->
+                        </div>
+                        </div>
+                    </div>
+                    </div>
+
                   </div>
                     
                   <div class="card-body">
@@ -84,12 +104,20 @@
     setup() {
 
       const store = useStore();
-      let info = reactive({});
+      let info = reactive({
+        username: "",
+        password: "",
+        confirmPassword: "",
+        photo: "",
+        email: "",
+      });
 
       const getInfo = () => {
         store.dispatch("getInfo", {
           success(resp) {
-            info = resp;
+            info.username = resp.username;
+            info.photo =  resp.photo;
+            info.email = resp.email;
             console.log(info);
           },
           error() {
@@ -107,8 +135,6 @@
           },
           data: {
             newUsername: info.username,
-            newPassword: info.password,
-            confirmPassword: info.confirmPassword,
             newPhoto: info.photo,
             newEmail: info.email,
           },
@@ -121,13 +147,35 @@
             }
           }
         })
+      };
+
+      const updatePassword = (info) => {
+        $.ajax({
+          url: "http://127.0.0.1:3000/account/updatepassword/",
+          type: "post",
+          headers: {
+            Authorization: "Bearer " + store.state.account.token,
+          },
+          data: {
+            newPassword: info.password,
+            confirmPassword: info.confirmPassword,
+          },
+          success(resp) {
+            if (resp.error_message === "success") {
+              Modal.getInstance('#update-password').hide(); //关闭悬浮窗
+              getInfo();
+            } else {
+              info.error_message = resp.error_message;
+            }
+          }
+        })
       }
 
       return {
         info,
         getInfo,
         updateInfo,
-
+        updatePassword,
       }
     }
   }

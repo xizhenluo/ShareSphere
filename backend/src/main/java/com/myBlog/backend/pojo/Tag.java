@@ -13,4 +13,5 @@ public class Tag {
     @TableId(type = IdType.AUTO)
     private Integer id;
     private String title;
+    private String description;
 }

@@ -12,7 +12,7 @@ import java.util.List;
 @Service
 public class GetListNoticeServiceImpl implements GetListNoticeService {
     @Autowired
-    NoticeboardMapper noticeboardMapper;
+    private NoticeboardMapper noticeboardMapper;
 
     // 查看公告无需管理员身份
     @Override

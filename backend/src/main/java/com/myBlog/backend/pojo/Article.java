@@ -16,7 +16,7 @@ public class Article {
     @TableId(type = IdType.AUTO)
     private Integer id;
     private String title;
-    private Integer tag;
+    private String tag; // 最多5个标签，构成链表转化成字符串存到数据库
     private Integer authorId;
     private String content;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Shanghai")

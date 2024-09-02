@@ -13,7 +13,7 @@ import java.util.Map;
 @CrossOrigin
 public class RemoveUserController {
     @Autowired
-    RemoveUserService removeUserService;
+    private RemoveUserService removeUserService;
 
     @PostMapping("/userlist/remove/")
     public Map<String,String> removeUser(@RequestParam Map<String,String> data){

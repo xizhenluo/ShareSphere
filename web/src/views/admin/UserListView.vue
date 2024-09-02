@@ -77,6 +77,7 @@
                                     <p v-else-if="user.isAdmin === true">确认要免除该用户的管理员权限吗？</p>
                                   </div>
                                   <div class="modal-footer">
+                                    <div class="error-message">{{ user.error_message }}</div>
                                     <button type="button" class="btn btn-primary" @click="adminifyUser(user)" v-if="user.isAdmin === false">确定授予</button>
                                     <button type="button" class="btn btn-primary" @click="deadminifyUser(user)" v-else-if="user.isAdmin === true">确定免除</button>
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" @click="getUserlist">算了</button>
@@ -97,6 +98,7 @@
                                     <p>确认要删除该用户吗？</p>
                                   </div>
                                   <div class="modal-footer">
+                                    <div class="error-message">{{ user.error_message }}</div>
                                     <button type="button" class="btn btn-primary" @click="removeUser(user)">确定删除</button>
                                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" @click="getUserlist">手滑了</button>
                                   </div>
@@ -156,9 +158,8 @@ export default {
                 if (resp.error_message === "success") {
                     Modal.getInstance('#remove-user-' + user.id).hide(); //关闭悬浮窗
                     getUserlist();
-                    console.log(resp);
                 } else {
-                  console.log(resp);
+                  user.error_message = resp.error_message;
                 }
             }
         })
@@ -178,9 +179,8 @@ export default {
                 if (resp.error_message === "success") {
                     Modal.getInstance('#admin-' + user.id).hide(); //关闭悬浮窗
                     getUserlist();
-                    console.log(resp);
                 } else {
-                  console.log(resp);
+                  user.error_message = resp.error_message;
                 }
             }
         })
@@ -200,9 +200,8 @@ export default {
                 if (resp.error_message === "success") {
                     Modal.getInstance('#admin-' + user.id).hide(); //关闭悬浮窗
                     getUserlist();
-                    console.log(resp);
                 } else {
-                  console.log(resp);
+                  user.error_message = resp.error_message;
                 }
             }
         })
@@ -227,5 +226,8 @@ export default {
   }
   div.user-photo > img {
     border-radius: 50%;
+  }
+  div.error-message {
+    color: red;
   }
 </style>

@@ -16,7 +16,7 @@ import java.util.Map;
 @Service
 public class RemoveNoticeServiceImpl implements RemoveNoticeService {
     @Autowired
-    NoticeboardMapper noticeboardMapper;
+    private NoticeboardMapper noticeboardMapper;
 
     @Override
     public Map<String, String> removeNotice(Map<String, String> data) {
@@ -24,8 +24,6 @@ public class RemoveNoticeServiceImpl implements RemoveNoticeService {
                 (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
         UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
         User user = loginUser.getUser();
-
-        System.out.println(data);
 
         Map<String, String> map = new HashMap<>();
         if (!user.getIsAdmin()) {

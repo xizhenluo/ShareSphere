@@ -13,7 +13,7 @@ import java.util.List;
 @CrossOrigin
 public class GetListNoticeController {
     @Autowired
-    GetListNoticeService getListNoticeService;
+    private GetListNoticeService getListNoticeService;
 
     @GetMapping("/noticeboard/getlist/")
     public List<Noticeboard> getListNotice() {

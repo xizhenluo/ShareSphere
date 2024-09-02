@@ -14,13 +14,12 @@ import java.util.Map;
 @Service
 public class InfoNoticeServiceImpl implements InfoNoticeService {
     @Autowired
-    NoticeboardMapper noticeboardMapper;
+    private NoticeboardMapper noticeboardMapper;
     @Autowired
-    UserMapper userMapper;
+    private UserMapper userMapper;
 
     @Override
     public Map<String, String> getInfoNotice(Map<String, String> data) {
-        System.out.println(data);
         int noticeId = Integer.parseInt(data.get("notice_id"));
         Noticeboard targetNotice = noticeboardMapper.selectById(noticeId);
 

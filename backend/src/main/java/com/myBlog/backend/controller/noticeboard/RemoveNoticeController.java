@@ -10,7 +10,7 @@ import java.util.Map;
 @CrossOrigin
 public class RemoveNoticeController {
     @Autowired
-    RemoveNoticeService removeNoticeService;
+    private RemoveNoticeService removeNoticeService;
 
     @PostMapping("/noticeboard/remove/")
     public Map<String, String> removeNotice(@RequestParam Map<String, String> data) {

@@ -1,7 +1,7 @@
 <template>
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
     <div class="container"> <!-- 如果用container-fluid就会比较宽 -->
-      <!-- <a class="navbar-brand" href="/">KingOfBots</a> --> <!-- 商标 --> <!-- 通过修改超链接href的值可以实现点击跳转 -->
+      <!-- <a class="navbar-brand" href="/">ShareSphere</a> --> <!-- 商标 --> <!-- 通过修改超链接href的值可以实现点击跳转 -->
       <!-- 上述使用<a></a>的方法会导致每次切换页面时重新刷新，可以换成如下用<router-link></router-link> -->
       <router-link class="navbar-brand" :to="{name: 'home'}">ShareSphere</router-link> <!-- 跳转页面可以用定义的name来引导 -->
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
@@ -35,6 +35,7 @@
             </a>
             <ul class="dropdown-menu">
               <li><router-link class="dropdown-item" :to="{name: 'info'}">我的空间</router-link></li>
+              <li><router-link class="dropdown-item" :to="{name: 'bloglist'}">我的帖子</router-link></li>
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="#" @click="logout">退出</a></li>
             </ul>

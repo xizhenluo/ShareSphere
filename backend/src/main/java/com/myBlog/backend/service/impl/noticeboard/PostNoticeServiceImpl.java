@@ -17,7 +17,7 @@ import java.util.Map;
 @Service
 public class PostNoticeServiceImpl implements PostNoticeService {
     @Autowired
-    NoticeboardMapper noticeboardMapper;
+    private NoticeboardMapper noticeboardMapper;
 
     @Override
     public Map<String, String> postNotice(Map<String, String> data) {
