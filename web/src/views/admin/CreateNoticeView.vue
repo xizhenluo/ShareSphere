@@ -13,6 +13,9 @@
                   </div>
                   <div class="error-message">{{error_message}}</div>
                   <button type="submit" class="btn btn-primary">发布</button>
+                  <button type="button" class="btn btn-secondary" style="margin-left: 10px;" @click="click_exit_btn">
+                  返回
+                  </button>
               </form>
           </div>
       </div>
@@ -63,10 +66,15 @@
                 })
             };
 
+            const click_exit_btn = () => {
+                router.push({name: 'noticeboard'});
+            };
+
             return {
                 title,
                 content,
                 postNotice,
+                click_exit_btn,
                 error_message,
             }
         }

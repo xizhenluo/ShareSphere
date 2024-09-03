@@ -14,9 +14,8 @@
     },
 
     setup() {
-
-    }
-  }
+    },
+  };
 </script>
 
 <style>

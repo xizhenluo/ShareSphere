@@ -18,12 +18,6 @@
           <li class="nav-item">
             <router-link :class="route_name == 'noticeboard' ? 'nav-link active' : 'nav-link'" :to="{name: 'noticeboard'}">公告</router-link>
           </li>
-          <li class="nav-item" v-if="$store.state.account.is_admin === 'true'">
-            <router-link :class="route_name == 'userlist' ? 'nav-link active' : 'nav-link'" :to="{name: 'userlist'}">用户列表</router-link>
-          </li>
-          <li class="nav-item" v-if="$store.state.account.is_admin === 'true'">
-            <router-link :class="route_name == 'tag' ? 'nav-link active' : 'nav-link'" :to="{name: 'tag'}">标签管理</router-link>
-          </li>
           <!-- 上述注意事项：如果要使用表达式，就需要加上:，上述三目运算使得class能够根据情况选择不同的值 -->
         </ul>
 
@@ -35,7 +29,9 @@
             </a>
             <ul class="dropdown-menu">
               <li><router-link class="dropdown-item" :to="{name: 'info'}">我的空间</router-link></li>
-              <li><router-link class="dropdown-item" :to="{name: 'bloglist'}">我的帖子</router-link></li>
+              <li><hr class="dropdown-divider"></li>
+              <li v-if="$store.state.account.is_admin === 'true'"><router-link class="dropdown-item" :to="{name: 'userlist'}">用户管理</router-link></li>
+              <li v-if="$store.state.account.is_admin === 'true'"><router-link class="dropdown-item" :to="{name: 'tag'}">标签管理</router-link></li>
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item" href="#" @click="logout">退出</a></li>
             </ul>

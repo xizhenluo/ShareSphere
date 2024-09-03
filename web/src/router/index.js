@@ -15,9 +15,9 @@ import NewContentView from '../views/user/NewContentView.vue'
 import NoticeboardView from '../views/user/NoticeboardView.vue'
 import CreateNoticeView from '../views/admin/CreateNoticeView.vue'
 import NoteView from '../views/user/NoteView.vue'
-import BlogsView from '../views/user/BlogsView.vue'
 import PostView from '../views/user/PostView.vue'
 import ReadingView from '../views/user/ReadingView.vue'
+import UserInfoView from '@/views/user/UserInfoView.vue'
 
 import NotFound from '../views/error/NotFound.vue'
 
@@ -55,6 +55,14 @@ const routes = [
       requestAuth: true,
     },
   },
+  {// 其他用户空间
+    path: '/user/info/',
+    name: 'userinfo',
+    component: UserInfoView,
+    meta: {
+      requestAuth: true,
+    },
+  },
   {// 动态
     path: '/user/newcontent/',
     name: 'new_content',
@@ -83,14 +91,6 @@ const routes = [
     path: '/noticeboard/note/',
     name: 'note',
     component: NoteView,
-    meta: {
-      requestAuth: true,
-    },
-  },
-  {// 我的贴子列表
-    path: '/bloglist/',
-    name: 'bloglist',
-    component: BlogsView,
     meta: {
       requestAuth: true,
     },
@@ -151,12 +151,13 @@ router.beforeEach((to, from, next) => { // 在每次通过router进入某个页�
 
   const jwt_token = localStorage.getItem("jwt_token") //每次路由之前先从localStorage里面取出jwt_token
   const is_admin = localStorage.getItem("is_admin");
+
   if (jwt_token) { // 如果jwt_token存在，则在内存中更新token
     store.commit("updateToken", jwt_token)
     store.commit("updateAdmin", is_admin)
     store.dispatch("getInfo", { // 验证token是否有效，是则跳转到目标页面，否则删除localStorage中的jwt_token并且跳转到登录页面
       success() {
-        next()
+        next();
       },
       error() {
         localStorage.removeItem('jwt_token')

@@ -1,0 +1,38 @@
+package com.myBlog.backend.service.impl.community.user;
+
+import com.myBlog.backend.mapper.UserMapper;
+import com.myBlog.backend.pojo.User;
+import com.myBlog.backend.service.community.user.UserInfoService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.HashMap;
+import java.util.Map;
+
+@Service
+public class UserInfoServiceImpl implements UserInfoService {
+    @Autowired
+    private UserMapper userMapper;
+
+    // 用户信息接口只包含getUserInfo()一个方法，接受包含目标用户id的参数，把目标用户的信息和成功信息返回给用户端
+    @Override
+    public Map<String, String> getUserInfo(Map<String, String> data) {
+
+        int userId = Integer.parseInt(data.get("user_id"));
+        User user = userMapper.selectById(userId);
+
+        Map<String, String> map = new HashMap<>();
+        if (user == null) {
+            map.put("error_message", "访问的用户不存在！");
+            return map;
+        }
+
+        map.put("id", user.getId().toString());
+        map.put("username", user.getUsername());
+        map.put("email", user.getEmail());
+        map.put("photo", user.getPhoto());
+        map.put("is_admin", user.getIsAdmin().toString());
+        map.put("error_message", "success");
+        return map;
+    }
+}

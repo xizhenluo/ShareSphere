@@ -21,19 +21,9 @@ export default {
             state.content = note.content;
             state.createtime = note.createtime;
         },
-        logout(state) {
-            state.id = "";
-            state.admin_name = "";
-            state.title = "";
-            state.content = "";
-            state.createtime = "";
-        }
     },
 
     actions: {
-        logout(context) {
-            context.commit("logout");
-        },
     },
 
     modules: {

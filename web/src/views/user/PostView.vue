@@ -63,7 +63,7 @@
                   },
                   success(resp) {
                       if (resp.error_message === "success") {
-                          router.push({name: 'bloglist'});
+                          router.push({name: 'info'});
                       } else {
                           error_message.value = resp.error_message;
                       }
@@ -92,7 +92,7 @@
 
 
           const click_exit_btn = () => {
-            router.push({name: 'bloglist'});
+            router.push({name: 'info'});
           };
 
           return {

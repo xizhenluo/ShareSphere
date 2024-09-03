@@ -119,14 +119,14 @@
           },
           success(resp) {
             if (resp.error_message === "success") {
-              store.commit("updateNotice", {
+              localStorage.setItem("notice_info", JSON.stringify({
                 id: note.id,
-                admin_name: resp.admin_name,
                 title: resp.title,
                 content: resp.content,
-                createtime: resp.create_time,
-              });
-              router.push({name: 'note'});
+                admin_name: resp.admin_name,
+                create_time: resp.create_time,
+              }))
+              router.push({name: "note"});
             }
           },
         })

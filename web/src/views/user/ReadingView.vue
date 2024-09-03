@@ -1,18 +1,18 @@
 <template>
-  <div class="blog">
+  <div class="blog" v-if="blogInfo">
       <div class="card" style="margin-top: 20px;">
         <div class="card-header">
-          <span style="font-size: 130%;">{{ $store.state.blog.title }}</span> <!--给文本加上样式需要用span括起来-->
+          <span style="font-size: 130%;">{{ blogInfo.title }}</span> <!--给文本加上样式需要用span括起来-->
           <button type="button" class="btn btn-primary float-end" @click="click_exit_btn">
             返回
           </button>
         </div>
 
         <div class="card-body">
-            <div class="tagname">{{ $store.state.blog.tag_name }}</div>
-            <div class="author">{{ $store.state.blog.author_name }}</div>
-            <div class="updatetime">{{ $store.state.blog.create_time }}</div>
-            <div class="content">{{ $store.state.blog.content }}</div>
+            <div class="tagname">{{ blogInfo.tag_name }}</div>
+            <div class="author">{{ blogInfo.author_name }}</div>
+            <div class="updatetime">{{ blogInfo.create_time }}</div>
+            <div class="content">{{ blogInfo.content }}</div>
         </div>
       </div>
   </div>
@@ -28,11 +28,15 @@ export default {
   },
 
   setup() {
+
+    const blogInfo = JSON.parse(localStorage.getItem("blog_info")) || {};
+
     const click_exit_btn = () => {
-      router.push({name: 'bloglist'});
+      router.back();
     };
 
     return {
+      blogInfo,
       click_exit_btn,
     }
   }

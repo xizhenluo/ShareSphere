@@ -35,10 +35,12 @@ public class ReadBlogServiceImpl implements ReadBlogService {
         String content = targetArticle.getContent();
         int tag = Integer.parseInt(targetArticle.getTag());
         String tagName = tagMapper.selectById(tag).getTitle();
+        String authorId = targetArticle.getAuthorId().toString();
         String authorName = userMapper.selectById(targetArticle.getAuthorId()).getUsername();
         String createTime = targetArticle.getCreateTime().toString();
         String updateTime = targetArticle.getUpdateTime().toString();
 
+        map.put("author_id", authorId);
         map.put("title", title);
         map.put("content", content);
         map.put("tag_name", tagName);

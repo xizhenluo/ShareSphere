@@ -90,6 +90,11 @@ export default {
         logout(context) {
             localStorage.removeItem("jwt_token");
             localStorage.removeItem("is_admin");
+            
+            localStorage.removeItem("user_info");
+            localStorage.removeItem("blog_info");
+            localStorage.removeItem("notice_info");
+
             context.commit("logout");
         },
     },
