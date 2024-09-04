@@ -5,9 +5,10 @@
               <div class="card" style="margin-top: 20px;">
                   <div class="card-body">
                       <img :src="$store.state.account.photo" alt="" style="width: 100%;">
-                      <div class="info">粉丝数：</div>
+                      <div class="info">粉丝数：{{ numFan }}</div>
+                      <div class="info">关注数：{{ numFollow }}</div>
                       <div class="info">获赞数：</div>
-                      <div class="info">发帖数：</div>
+                      <div class="info">发帖数：{{ numBlog }}</div>
 
                   </div>
               </div>
@@ -29,8 +30,8 @@
                                 </td>
                                 <td>{{ follower.username }}</td>
                                 <td>
-                                    <button type="button" class="btn btn-primary" style="margin-right: 10px;" @click="getUserInfo(follower)">查看</button>
-                                    <button type="button" class="btn btn-danger" @click="unFollow(follower)">取关</button> <!---->
+                                    <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getUserInfo(follower)">查看</button>
+                                    <button type="button" class="btn btn-danger btn-sm" @click="unFollow(follower)">取关</button> <!---->
                                 </td>
                             </tr>
                         </tbody> 
@@ -54,8 +55,9 @@
                                 </td>
                                 <td>{{ fan.username }}</td>
                                 <td>
-                                    <button type="button" class="btn btn-primary" style="margin-right: 10px;" @click="getUserInfo(fan)">查看</button>
-                                    <button type="button" class="btn btn-danger" @click="addFollow(fan)">回关</button> <!--需要改进，因为互关的时候这里应该显示“已关注”-->
+                                    <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getUserInfo(fan)">查看</button>
+                                    <button type="button" class="btn btn-danger btn-sm" @click="unFollow(fan)" v-if="check_follow(fan)">取关</button>
+                                    <button type="button" class="btn btn-success btn-sm" @click="addFollow(fan)" v-else>回关</button>
                                 </td>
                             </tr>
                         </tbody> 
@@ -262,6 +264,10 @@
       const followers = ref([]);
       const fans = ref([]);
 
+      let numFollow = ref("");
+      let numFan = ref("");
+      let numBlog = ref("");
+
       const getInfo = () => {
         store.dispatch("getInfo", {
           success(resp) {
@@ -346,7 +352,8 @@
             author_id: store.state.account.id,
           },
           success(resp) {
-            blogs.value = resp;
+            numBlog.value = JSON.parse(resp).numBlog;
+            blogs.value = JSON.parse(resp).blogs;
           },
         })
       };
@@ -450,6 +457,7 @@
                         photo: resp.photo,
                         email: resp.email,
                         is_admin: resp.is_admin,
+                        //following: resp.following,
                     }));
                     router.push({name: 'userinfo'});
                 }
@@ -471,7 +479,8 @@
               user_id: store.state.account.id,
           },
           success(resp) {
-            followers.value = resp;
+            followers.value = JSON.parse(resp).followers;
+            numFollow.value = JSON.parse(resp).numFollow;
           }
         })
       };
@@ -488,7 +497,8 @@
               follow_id: store.state.account.id,
           },
           success(resp) {
-            fans.value = resp;
+            fans.value = JSON.parse(resp).fans;
+            numFan.value = JSON.parse(resp).numFan;
           }
         })
       };
@@ -507,13 +517,9 @@
           success(resp) {
             if (resp.error_message === "success") {
               followersList();
-              console.log(resp);
-            } else {
-              console.log(resp);
             }
           },
-          error(resp) {
-            console.log(resp);
+          error() {
           }
         })
       };
@@ -536,6 +542,32 @@
         })
       }
 
+      const check_follow = (user) => {
+        var flag = false;
+        
+        $.ajax({
+          url: 'http://127.0.0.1:3000/friendship/followers/',
+          type: 'get',
+          headers: {
+                  Authorization: "Bearer " + store.state.account.token,
+          },
+          async: false, //ajax默认是异步操作（其后代码会立即执行，而不会等其回复），所以要改成同步，强行等到结果后再后续操作
+          data: {
+              user_id: store.state.account.id,
+          },
+          success(resp) {
+            let myfollow = Object.values(JSON.parse(resp).followers).map(item => item.id);
+            if (myfollow.includes(user.id)) {
+              flag = true;
+            }
+          }
+        })
+        if (flag) {
+          return true;
+        }
+        return false;
+      };
+
       return {
         info,
 
@@ -543,6 +575,9 @@
         blogs,
         followers,
         fans,
+        numFollow,
+        numFan,
+        numBlog,
 
         getTaglist,
 
@@ -562,6 +597,7 @@
         fansList,
         addFollow,
         unFollow,
+        check_follow,
       }
     }
   }

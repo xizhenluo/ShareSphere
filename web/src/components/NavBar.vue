@@ -33,7 +33,7 @@
               <li v-if="$store.state.account.is_admin === 'true'"><router-link class="dropdown-item" :to="{name: 'userlist'}">用户管理</router-link></li>
               <li v-if="$store.state.account.is_admin === 'true'"><router-link class="dropdown-item" :to="{name: 'tag'}">标签管理</router-link></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="#" @click="logout">退出</a></li>
+              <li><a class="dropdown-item" href="#" @click="logout" :to="{name: 'login'}">退出</a></li>
             </ul>
           </li>
         </ul>

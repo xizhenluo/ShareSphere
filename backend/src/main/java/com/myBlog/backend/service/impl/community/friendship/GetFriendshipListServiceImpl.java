@@ -1,5 +1,6 @@
 package com.myBlog.backend.service.impl.community.friendship;
 
+import com.alibaba.fastjson2.JSONObject;
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.myBlog.backend.mapper.FriendshipMapper;
 import com.myBlog.backend.mapper.UserMapper;
@@ -23,7 +24,7 @@ public class GetFriendshipListServiceImpl implements GetFriendshipListService {
 
     // 获取关注列表
     @Override
-    public List<User> getFollowList(Map<String, String> data) {
+    public JSONObject getFollowList(Map<String, String> data) {
         int userId = Integer.parseInt(data.get("user_id"));
         QueryWrapper<Friendship> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("user_id", userId);
@@ -33,12 +34,17 @@ public class GetFriendshipListServiceImpl implements GetFriendshipListService {
         for (Friendship f : followList) {
             followers.add(userMapper.selectById(f.getFollowId()));
         }
-        return followers;
+        int numFollow = followers.size();
+
+        JSONObject resp = new JSONObject();
+        resp.put("followers", followers);
+        resp.put("numFollow", numFollow);
+        return resp;
     }
 
     // 获取粉丝列表
     @Override
-    public List<User> getFansList(Map<String, String> data) {
+    public JSONObject getFansList(Map<String, String> data) {
         int followId = Integer.parseInt(data.get("follow_id"));
         QueryWrapper<Friendship> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("follow_id", followId);
@@ -48,6 +54,10 @@ public class GetFriendshipListServiceImpl implements GetFriendshipListService {
         for (Friendship f : fansList) {
             fans.add(userMapper.selectById(f.getUserId()));
         }
-        return fans;
+        int numFan = fans.size();
+        JSONObject resp = new JSONObject();
+        resp.put("fans", fans);
+        resp.put("numFan", numFan);
+        return resp;
     }
 }

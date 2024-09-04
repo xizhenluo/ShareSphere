@@ -1,9 +1,15 @@
 package com.myBlog.backend.service.impl.community.user;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
+import com.myBlog.backend.mapper.FriendshipMapper;
 import com.myBlog.backend.mapper.UserMapper;
+import com.myBlog.backend.pojo.Friendship;
 import com.myBlog.backend.pojo.User;
 import com.myBlog.backend.service.community.user.UserInfoService;
+import com.myBlog.backend.service.impl.utils.UserDetailsImpl;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.HashMap;

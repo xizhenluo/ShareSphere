@@ -1,6 +1,6 @@
-package com.myBlog.backend.controller.noticeboard;
+package com.myBlog.backend.controller;
 
-import com.myBlog.backend.service.noticeboard.InfoNoticeService;
+import com.myBlog.backend.service.community.user.UserInfoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,12 +11,13 @@ import java.util.Map;
 
 @RestController
 @CrossOrigin
-public class InfoNoticeController {
-    @Autowired
-    private InfoNoticeService infoNoticeService;
+public class UserInfoController {
 
-    @GetMapping("/noticeboard/info/")
-    public Map<String, String> getInfoNotice(@RequestParam Map<String, String> data) {
-        return infoNoticeService.getInfoNotice(data);
+    @Autowired
+    private UserInfoService userInfoService;
+
+    @GetMapping("/user/info/")
+    public Map<String, String> getUserInfo(@RequestParam Map<String, String> data) {
+        return userInfoService.getUserInfo(data);
     }
 }

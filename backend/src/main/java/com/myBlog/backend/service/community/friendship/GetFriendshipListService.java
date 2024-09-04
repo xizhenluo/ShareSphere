@@ -1,11 +1,10 @@
 package com.myBlog.backend.service.community.friendship;
 
-import com.myBlog.backend.pojo.User;
+import com.alibaba.fastjson2.JSONObject;
 
-import java.util.List;
 import java.util.Map;
 
 public interface GetFriendshipListService {
-    List<User> getFollowList(Map<String, String> data);
-    List<User> getFansList(Map<String, String> data);
+    JSONObject getFollowList(Map<String, String> data);
+    JSONObject getFansList(Map<String, String> data);
 }

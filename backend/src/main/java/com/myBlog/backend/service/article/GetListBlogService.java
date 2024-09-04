@@ -1,10 +1,9 @@
 package com.myBlog.backend.service.article;
 
-import com.myBlog.backend.pojo.Article;
+import com.alibaba.fastjson2.JSONObject;
 
-import java.util.List;
 import java.util.Map;
 
 public interface GetListBlogService {
-    List<Article> getListBlog(Map<String, String> data);
+    JSONObject getListBlog(Map<String, String> data);
 }
