@@ -5,12 +5,32 @@
               <div class="card" style="margin-top: 20px;">
                   <div class="card-body">
                       <img :src="userInfo.photo" alt="" style="width: 100%;">
-                      <div class="info">粉丝数：{{ numFan }}</div>
-                      <div class="info">关注数：{{ numFollow }}</div>
-                      <div class="info">获赞数：</div>
-                      <div class="info">发帖数：{{ numBlog }}</div>
-                      <button type="button" class="btn btn-danger btn-sm" @click="unFollow(userInfo)" v-if="check_follow(userInfo)">取消关注</button>
-                      <button type="button" class="btn btn-success btn-sm" @click="addFollow(userInfo)" v-else>关注</button>
+                      <div class="container text-center">
+                        <div class="row">
+                          <div class="col">
+                            <div class="info">
+                              <span style="font-weight: bold;">粉丝</span>
+                            </div>
+                            <div class="number">{{ numFan }}</div>
+                          </div>
+                          <div class="col">
+                            <div class="info">
+                              <span style="font-weight: bold;">关注</span>
+                            </div>
+                            <div class="number">{{ numFollow }}</div>
+                          </div>
+                          <div class="col">
+                            <div class="info">
+                              <span style="font-weight: bold;">发帖</span>
+                            </div>
+                            <div class="number">{{ numBlog }}</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="button-container">
+                        <button type="button" class="btn btn-danger btn-sm" style="" @click="unFollow(userInfo)" v-if="check_follow(userInfo)">取消关注</button>
+                        <button type="button" class="btn btn-success btn-sm" @click="addFollow(userInfo)" v-else>关注</button>
+                      </div>
                   </div>
               </div>
 
@@ -105,8 +125,8 @@
                                 <td>{{ blog.createTime }}</td>
                                 <td>{{ blog.updateTime }}</td>
                                 <td>
-                                    <button type="button" class="btn btn-primary" style="margin-right: 10px;" @click="getBlogInfo(blog)">查看</button>
-                                    <button v-show="$store.state.account.id == blog.authorId || $store.state.account.is_admin === 'true'" type="button" class="btn btn-danger" data-bs-toggle="modal" :data-bs-target="'#remove-blog-' + blog.id">
+                                    <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getBlogInfo(blog)">查看</button>
+                                    <button v-show="$store.state.account.id == blog.authorId || $store.state.account.is_admin === 'true'" type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" :data-bs-target="'#remove-blog-' + blog.id">
                                       删除
                                     </button> <!---->
 
@@ -255,6 +275,8 @@
                             content: resp.content,
                             create_time: resp.create_time,
                             update_time: resp.update_time,
+                            likes: resp.likes,
+                            dislikes: resp.dislikes,
                         }));
                         router.push({name: 'read'});
                     }
@@ -360,26 +382,23 @@
       };
 
       const check_follow = (user) => {
-        var flag = false;
+        var flag = "";
         
         $.ajax({
-          url: 'http://127.0.0.1:3000/friendship/followers/',
+          url: 'http://127.0.0.1:3000/friendship/follow/check/',
           type: 'get',
           headers: {
                   Authorization: "Bearer " + store.state.account.token,
           },
           async: false, //ajax默认是异步操作（其后代码会立即执行，而不会等其回复），所以要改成同步，强行等到结果后再后续操作
           data: {
-              user_id: store.state.account.id,
+              follow_id: user.id,
           },
           success(resp) {
-            let myfollow = Object.values(JSON.parse(resp).followers).map(item => item.id);
-            if (myfollow.includes(user.id)) {
-              flag = true;
-            }
+            flag = resp.has_followed;
           }
         })
-        if (flag) {
+        if (flag === 'true') {
           return true;
         }
         return false;
@@ -414,7 +433,13 @@
 </script>
 
 <style scoped>
+ div.user-photo > img {
+    border-radius: 50%;
+  }
 div.error-message {
     color: red;
+}
+div.button-container {
+  text-align: center;
 }
 </style>

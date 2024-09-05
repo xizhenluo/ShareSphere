@@ -1,5 +1,6 @@
 package com.myBlog.backend.controller;
 
+import com.alibaba.fastjson2.JSONObject;
 import com.myBlog.backend.service.article.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -35,7 +36,7 @@ public class BlogController {
     }
 
     @GetMapping("/blog/info/")
-    public Map<String,String> readBlog(@RequestParam Map<String, String> data) {
+    public Map<String, String> readBlog(@RequestParam Map<String, String> data) {
         return readBlogService.readBlog(data);
     }
 
@@ -47,6 +48,26 @@ public class BlogController {
     @PostMapping("/blog/update/")
     public Map<String, String> updateBlog(@RequestParam Map<String, String> data) {
         return updateBlogService.updateBlog(data);
+    }
+
+    @PostMapping("/blog/like/")
+    public Map<String, String> likeBlog(@RequestParam Map<String, String> data) {
+        return updateBlogService.likeBlog(data);
+    }
+
+    @PostMapping("/blog/dislike/")
+    public Map<String, String> dislikeBlog(@RequestParam Map<String, String> data) {
+        return updateBlogService.dislikeBlog(data);
+    }
+
+    @PostMapping("/blog/undolike/")
+    public Map<String, String> undoLikeBlog(@RequestParam Map<String, String> data) {
+        return updateBlogService.undoLikeBlog(data);
+    }
+
+    @PostMapping("/blog/undodislike/")
+    public Map<String, String> undoDislikeBlog(@RequestParam Map<String, String> data) {
+        return updateBlogService.undoDislikeBlog(data);
     }
 
 }

@@ -5,22 +5,42 @@
               <div class="card" style="margin-top: 20px;">
                   <div class="card-body">
                       <img :src="$store.state.account.photo" alt="" style="width: 100%;">
-                      <div class="info">粉丝数：{{ numFan }}</div>
-                      <div class="info">关注数：{{ numFollow }}</div>
-                      <div class="info">获赞数：</div>
-                      <div class="info">发帖数：{{ numBlog }}</div>
+
+                      <div class="container text-center">
+                        <div class="row">
+                          <div class="col">
+                            <div class="info">
+                              <span style="font-weight: bold;">粉丝</span>
+                            </div>
+                            <div class="number">{{ numFan }}</div>
+                          </div>
+                          <div class="col">
+                            <div class="info">
+                              <span style="font-weight: bold;">关注</span>
+                            </div>
+                            <div class="number">{{ numFollow }}</div>
+                          </div>
+                          <div class="col">
+                            <div class="info">
+                              <span style="font-weight: bold;">发帖</span>
+                            </div>
+                            <div class="number">{{ numBlog }}</div>
+                          </div>
+                        </div>
+                      </div>
 
                   </div>
               </div>
 
 
               <!--关注列表-->
-              <div class="card" style="margin-top: 20px;">
+              <div class="card" style="margin-top: 20px; height: 30%;">
                 <div class="card-header">
                   <span style="font-size: 130%;">我的关注</span> <!--给文本加上样式需要用span括起来-->
                 </div>
                 <div class="card-body">
-                  <table class="table table-striped table-hover">
+                  <div data-bs-spy="scroll" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0">
+                    <table class="table table-striped table-hover">
                         <tbody> <!--表格的内容体-->
                             <tr v-for="follower of followers" :key="follower.id">
                                 <td>
@@ -36,6 +56,8 @@
                             </tr>
                         </tbody> 
                     </table> 
+                  </div>
+                  
                 </div>
               </div>
 
@@ -45,23 +67,26 @@
                   <span style="font-size: 130%;">我的粉丝</span> <!--给文本加上样式需要用span括起来-->
                 </div>
                 <div class="card-body">
-                  <table class="table table-striped table-hover">
-                        <tbody> <!--表格的内容体-->
-                            <tr v-for="fan of fans" :key="fan.id">
-                                <td>
-                                  <div class="user-photo">
-                                    <img :src="fan.photo" alt="" style="width: 25px;">
-                                  </div>
-                                </td>
-                                <td>{{ fan.username }}</td>
-                                <td>
-                                    <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getUserInfo(fan)">查看</button>
-                                    <button type="button" class="btn btn-danger btn-sm" @click="unFollow(fan)" v-if="check_follow(fan)">取关</button>
-                                    <button type="button" class="btn btn-success btn-sm" @click="addFollow(fan)" v-else>回关</button>
-                                </td>
-                            </tr>
-                        </tbody> 
-                    </table> 
+                  <div data-bs-spy="scroll" data-bs-target="#navbar-example2" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0">
+                    <table class="table table-striped table-hover">
+                      <tbody> <!--表格的内容体-->
+                          <tr v-for="fan of fans" :key="fan.id">
+                              <td>
+                                <div class="user-photo">
+                                  <img :src="fan.photo" alt="" style="width: 25px;">
+                                </div>
+                              </td>
+                              <td>{{ fan.username }}</td>
+                              <td>
+                                  <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getUserInfo(fan)">查看</button>
+                                  <button type="button" class="btn btn-danger btn-sm" @click="unFollow(fan)" v-if="check_follow(fan)">取关</button>
+                                  <button type="button" class="btn btn-success btn-sm" @click="addFollow(fan)" v-else>回关</button>
+                              </td>
+                          </tr>
+                      </tbody> 
+                    </table>
+                  </div>
+                   
                 </div>
               </div>
 
@@ -150,6 +175,7 @@
                 </div>
 
                 <div class="card-body">
+                  <div data-bs-spy="scroll" data-bs-target="#navbar-example2" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true" class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0">
                     <table class="table table-striped table-hover">
                         <thead> <!--表格的表头-->
                             <tr>
@@ -165,14 +191,14 @@
                                 <td>{{ blog.createTime }}</td>
                                 <td>{{ blog.updateTime }}</td>
                                 <td>
-                                    <button type="button" class="btn btn-primary" style="margin-right: 10px;" @click="getBlogInfo(blog)">查看</button>
-                                    <button type="button" class="btn btn-secondary" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#update-blog-' + blog.id">修改</button>
-                                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" :data-bs-target="'#remove-blog-' + blog.id">删除</button> <!---->
+                                    <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getBlogInfo(blog)">查看</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#update-blog-' + blog.id">修改</button>
+                                    <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" :data-bs-target="'#remove-blog-' + blog.id">删除</button> <!---->
                                     
                                     
                                     <!--以下是 修改 的弹窗-->
                                     <div class="modal fade" :id="'update-blog-' + blog.id" tabindex="-1">
-                                      <div class="modal-dialog">
+                                      <div class="modal-dialog modal-xl">
                                         <div class="modal-content">
                                           <div class="modal-header">
                                               <h1 class="modal-title fs-5">编辑帖子</h1>
@@ -187,14 +213,15 @@
                                                 <label for="update-blog-content" class="form-label">正文</label>
                                                 <textarea v-model="blog.content" class="form-control" :id="'update-blog-content' + blog.id" rows="10" placeholder="请输入正文"></textarea>
                                             </div>
-                                          </div>
-                                          <div class="mb-3">
+                                            <div class="mb-3">
                                               <label for="tag" class="form-label">标签</label>
-                                              <select v-model="blog.tag" class="form-select">
+                                              <select v-model="blog.tag" class="form-select form-sm">
                                                 <!-- <option disabled selected>请选择标签</option> -->
                                                 <option v-for="tag of tags" :key="tag.id" :value="tag.id" :selected="blog.tag==tag.id">{{ tag.title }}</option>
                                               </select>
+                                            </div>
                                           </div>
+                                          
                                           <div class="modal-footer">
                                               <div class="error-message">{{ blog.error_message }}</div>
                                               <button type="button" class="btn btn-primary" @click="updateBlog(blog)">确认修改</button> <!--@click=函数名 表示点击该按钮会触发该函数-->
@@ -228,6 +255,8 @@
                             </tr>
                         </tbody>
                     </table>
+                  </div>
+                    
                 </div>
               </div>
           </div>
@@ -429,6 +458,8 @@
                             content: resp.content,
                             create_time: resp.create_time,
                             update_time: resp.update_time,
+                            likes: resp.likes,
+                            dislikes: resp.dislikes,
                         }));
                         router.push({name: 'read'});
                     }
@@ -457,7 +488,6 @@
                         photo: resp.photo,
                         email: resp.email,
                         is_admin: resp.is_admin,
-                        //following: resp.following,
                     }));
                     router.push({name: 'userinfo'});
                 }
@@ -542,27 +572,54 @@
         })
       }
 
+      // const check_follow = (user) => {
+      //   var flag = false;
+        
+      //   $.ajax({
+      //     url: 'http://127.0.0.1:3000/friendship/followers/',
+      //     type: 'get',
+      //     headers: {
+      //             Authorization: "Bearer " + store.state.account.token,
+      //     },
+      //     async: false, //ajax默认是异步操作（其后代码会立即执行，而不会等其回复），所以要改成同步，强行等到结果后再后续操作
+      //     data: {
+      //         user_id: store.state.account.id,
+      //     },
+      //     success(resp) {
+      //       let myfollow = Object.values(JSON.parse(resp).followers).map(item => item.id);
+      //       if (myfollow.includes(user.id)) {
+      //         flag = true;
+      //       }
+      //     }
+      //   })
+      //   if (flag) {
+      //     return true;
+      //   }
+      //   return false;
+      // };
+
       const check_follow = (user) => {
-        var flag = false;
+        var flag = "";
         
         $.ajax({
-          url: 'http://127.0.0.1:3000/friendship/followers/',
+          url: 'http://127.0.0.1:3000/friendship/follow/check/',
           type: 'get',
           headers: {
                   Authorization: "Bearer " + store.state.account.token,
           },
           async: false, //ajax默认是异步操作（其后代码会立即执行，而不会等其回复），所以要改成同步，强行等到结果后再后续操作
           data: {
-              user_id: store.state.account.id,
+              follow_id: user.id,
           },
           success(resp) {
-            let myfollow = Object.values(JSON.parse(resp).followers).map(item => item.id);
-            if (myfollow.includes(user.id)) {
-              flag = true;
-            }
+            flag = resp.has_followed;
+            // let myfollow = Object.values(JSON.parse(resp).followers).map(item => item.id);
+            // if (myfollow.includes(user.id)) {
+            //   flag = true;
+            // }
           }
         })
-        if (flag) {
+        if (flag === 'true') {
           return true;
         }
         return false;
@@ -604,6 +661,9 @@
 </script>
 
 <style scoped>
+ div.user-photo > img {
+    border-radius: 50%;
+  }
 div.error-message {
     color: red;
 }

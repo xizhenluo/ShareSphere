@@ -20,4 +20,9 @@ public class UserInfoController {
     public Map<String, String> getUserInfo(@RequestParam Map<String, String> data) {
         return userInfoService.getUserInfo(data);
     }
+
+    @GetMapping("/friendship/follow/check/")
+    public Map<String,String> checkFriendship(@RequestParam Map<String,String> data){
+        return userInfoService.getHasFollow(data);
+    }
 }

@@ -14,4 +14,5 @@ public class Friendship {
     private Integer id;
     private Integer userId;
     private Integer followId;
+    private Boolean status;
 }

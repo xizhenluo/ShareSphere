@@ -25,10 +25,11 @@ public class ReadBlogServiceImpl implements ReadBlogService {
         int articleId = Integer.parseInt(data.get("blog_id"));
         Article targetArticle = articleMapper.selectById(articleId);
 
-        Map<String, String> map = new HashMap<>();
+        Map<String, String> resp = new HashMap<>();
+
         if (targetArticle == null) {
-            map.put("error_message", "访问的博文不存在或已被删除");
-            return map;
+            resp.put("error_message", "访问的博文不存在或已被删除");
+            return resp;
         }
 
         String title = targetArticle.getTitle();
@@ -39,16 +40,21 @@ public class ReadBlogServiceImpl implements ReadBlogService {
         String authorName = userMapper.selectById(targetArticle.getAuthorId()).getUsername();
         String createTime = targetArticle.getCreateTime().toString();
         String updateTime = targetArticle.getUpdateTime().toString();
+        String likes = targetArticle.getLikes().toString();
+        String dislikes = targetArticle.getDislikes().toString();
 
-        map.put("author_id", authorId);
-        map.put("title", title);
-        map.put("content", content);
-        map.put("tag_name", tagName);
-        map.put("author_name", authorName);
-        map.put("create_time", createTime);
-        map.put("update_time", updateTime);
-        map.put("error_message", "success");
 
-        return map;
+        resp.put("author_id", authorId);
+        resp.put("title", title);
+        resp.put("content", content);
+        resp.put("tag_name", tagName);
+        resp.put("author_name", authorName);
+        resp.put("create_time", createTime);
+        resp.put("update_time", updateTime);
+        resp.put("likes", likes);
+        resp.put("dislikes", dislikes);
+        resp.put("error_message", "success");
+
+        return resp;
     }
 }

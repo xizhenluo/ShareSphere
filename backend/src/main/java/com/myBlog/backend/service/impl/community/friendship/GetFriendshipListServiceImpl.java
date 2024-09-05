@@ -27,7 +27,7 @@ public class GetFriendshipListServiceImpl implements GetFriendshipListService {
     public JSONObject getFollowList(Map<String, String> data) {
         int userId = Integer.parseInt(data.get("user_id"));
         QueryWrapper<Friendship> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("user_id", userId);
+        queryWrapper.eq("user_id", userId).eq("status", false);
         List<Friendship> followList = friendshipMapper.selectList(queryWrapper);
 
         List<User> followers = new ArrayList<>();
@@ -47,7 +47,7 @@ public class GetFriendshipListServiceImpl implements GetFriendshipListService {
     public JSONObject getFansList(Map<String, String> data) {
         int followId = Integer.parseInt(data.get("follow_id"));
         QueryWrapper<Friendship> queryWrapper = new QueryWrapper<>();
-        queryWrapper.eq("follow_id", followId);
+        queryWrapper.eq("follow_id", followId).eq("status", false);
         List<Friendship> fansList = friendshipMapper.selectList(queryWrapper);
 
         List<User> fans = new ArrayList<>();

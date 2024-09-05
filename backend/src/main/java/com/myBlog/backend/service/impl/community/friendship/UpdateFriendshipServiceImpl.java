@@ -46,17 +46,28 @@ public class UpdateFriendshipServiceImpl implements UpdateFriendshipService {
         QueryWrapper<Friendship> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("user_id", userId).eq("follow_id", followId);
         Friendship friendship = friendshipMapper.selectOne(queryWrapper);
-        if (friendship != null) {
+
+        if (friendship == null) { //如果不存在关注关系，则新建关系
+            Friendship newFriendship = new Friendship(
+                    null,
+                    userId,
+                    followId,
+                    null
+            );
+            friendshipMapper.insert(newFriendship);
+        } else if (friendship.getStatus()) { //如果存在但无效，则改成有效
+            Friendship newFriendship = new Friendship(
+                    friendship.getId(),
+                    friendship.getUserId(),
+                    friendship.getFollowId(),
+                    false
+            );
+            friendshipMapper.updateById(newFriendship);
+        } else { //如果存在且有效，则报错
             map.put("error_message", "已经关注该用户！");
             return map;
         }
 
-        Friendship newFriendship = new Friendship(
-                null,
-                userId,
-                followId
-        );
-        friendshipMapper.insert(newFriendship);
         map.put("error_message", "success");
         return map;
     }
@@ -81,12 +92,19 @@ public class UpdateFriendshipServiceImpl implements UpdateFriendshipService {
         QueryWrapper<Friendship> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("user_id", userId).eq("follow_id", followId);
         Friendship friendship = friendshipMapper.selectOne(queryWrapper);
-        if (friendship == null) {
+        if (friendship == null || friendship.getStatus()) { //如果不存在关系或关系无效，则报错
             map.put("error_message", "当前并未关注该用户！");
             return map;
+        } else { //如果存在关系且有效，则改成无效
+            Friendship newFriendship = new Friendship(
+                    friendship.getId(),
+                    friendship.getUserId(),
+                    friendship.getFollowId(),
+                    true
+            );
+            friendshipMapper.updateById(newFriendship);
         }
 
-        friendshipMapper.delete(queryWrapper);
         map.put("error_message", "success");
         return map;
     }

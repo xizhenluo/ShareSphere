@@ -12,13 +12,18 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 @Service
 public class UserInfoServiceImpl implements UserInfoService {
     @Autowired
     private UserMapper userMapper;
+
+    @Autowired
+    private FriendshipMapper friendshipMapper;
 
     // 用户信息接口只包含getUserInfo()一个方法，接受包含目标用户id的参数，把目标用户的信息和成功信息返回给用户端
     @Override
@@ -38,6 +43,28 @@ public class UserInfoServiceImpl implements UserInfoService {
         map.put("email", user.getEmail());
         map.put("photo", user.getPhoto());
         map.put("is_admin", user.getIsAdmin().toString());
+        map.put("error_message", "success");
+        return map;
+    }
+
+    @Override
+    public Map<String, String> getHasFollow(Map<String, String> data) {
+        UsernamePasswordAuthenticationToken authentication =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authentication.getPrincipal();
+        User user = loginUser.getUser();
+
+        Map<String, String> map = new HashMap<>();
+
+        int userId = user.getId();
+        int followId = Integer.parseInt(data.get("follow_id"));
+        QueryWrapper<Friendship> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("user_id", userId).eq("follow_id", followId).eq("status", false);
+        if (friendshipMapper.selectCount(queryWrapper) > 0) {
+            map.put("has_followed", "true");
+        } else {
+            map.put("has_followed", "false");
+        }
         map.put("error_message", "success");
         return map;
     }

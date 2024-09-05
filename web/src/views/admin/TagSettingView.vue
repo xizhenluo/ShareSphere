@@ -52,8 +52,8 @@
                         <td>{{ tag.title }}</td>
                         <td>{{ tag.description }}</td>
                         <td>
-                            <button type="button" class="btn btn-primary" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#update-tag-' + tag.id">修改</button>
-                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" :data-bs-target="'#remove-tag-' + tag.id">删除</button> <!---->
+                            <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#update-tag-' + tag.id">修改</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" :data-bs-target="'#remove-tag-' + tag.id">删除</button> <!---->
 
                             
                             

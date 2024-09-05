@@ -29,10 +29,10 @@
                         </td>
                         <td>{{ user.username }}</td>
                         <td>
-                            <button type="button" class="btn btn-secondary" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#getinfo-' + user.id">查看</button>
-                            <button type="button" class="btn btn-success" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#admin-' + user.id" v-if="user.isAdmin === false">授权</button>
-                            <button type="button" class="btn btn-warning" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#admin-' + user.id" v-else-if="user.isAdmin === true">免权</button>
-                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" :data-bs-target="'#remove-user-' + user.id">删除</button> <!---->
+                            <button type="button" class="btn btn-secondary btn-sm" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#getinfo-' + user.id">查看</button>
+                            <button type="button" class="btn btn-success btn-sm" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#admin-' + user.id" v-if="user.isAdmin === false">授权</button>
+                            <button type="button" class="btn btn-warning btn-sm" style="margin-right: 10px;" data-bs-toggle="modal" :data-bs-target="'#admin-' + user.id" v-else-if="user.isAdmin === true">免权</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" :data-bs-target="'#remove-user-' + user.id">删除</button> <!---->
                             
                             <!--以下是 查看 的弹窗-->
                             <div class="modal fade" :id="'getinfo-' + user.id" tabindex="-1">

@@ -41,3 +41,11 @@ export default {
     }
 }
 </script>
+
+<style scoped>
+div.note {
+    width: 80vw; /* 60%的浏览器宽度 */ /* 注意这是在css中，所以必须带分号; */
+    height: 70vh;
+    margin: 30px auto; /* 距离上边距40px，auto左右居中 */
+  }
+</style>

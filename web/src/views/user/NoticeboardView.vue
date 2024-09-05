@@ -24,8 +24,8 @@
                         <td>{{ note.title }}</td>
                         <td>{{ note.createTime }}</td>
                         <td>
-                            <button type="button" class="btn btn-secondary" style="margin-right: 10px;" @click="getNoticeInfo(note)">查看</button>
-                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" :data-bs-target="'#remove-note-' + note.id" v-show="$store.state.account.is_admin === 'true'">删除</button> <!---->
+                            <button type="button" class="btn btn-secondary btn-sm" style="margin-right: 10px;" @click="getNoticeInfo(note)">查看</button>
+                            <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" :data-bs-target="'#remove-note-' + note.id" v-show="$store.state.account.is_admin === 'true'">删除</button> <!---->
 
                             <!--以下是 删除 的弹窗-->
                             <div class="modal fade" :id = "'remove-note-' + note.id" tabindex="-1">

@@ -1,7 +1,12 @@
 package com.myBlog.backend.service.impl.article;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.myBlog.backend.mapper.ArticleMapper;
+import com.myBlog.backend.mapper.DislikesMapper;
+import com.myBlog.backend.mapper.LikesMapper;
 import com.myBlog.backend.pojo.Article;
+import com.myBlog.backend.pojo.Dislikes;
+import com.myBlog.backend.pojo.Likes;
 import com.myBlog.backend.pojo.User;
 import com.myBlog.backend.service.article.UpdateBlogService;
 import com.myBlog.backend.service.impl.utils.UserDetailsImpl;
@@ -16,6 +21,10 @@ import java.util.*;
 public class UpdateBlogServiceImpl implements UpdateBlogService {
     @Autowired
     private ArticleMapper articleMapper;
+    @Autowired
+    private LikesMapper likesMapper;
+    @Autowired
+    private DislikesMapper dislikesMapper;
 
     @Override
     public Map<String, String> updateBlog(Map<String, String> data) {
@@ -74,9 +83,221 @@ public class UpdateBlogServiceImpl implements UpdateBlogService {
                 targetArticle.getAuthorId(),
                 content,
                 targetArticle.getCreateTime(),
-                new Date()
+                new Date(),
+                targetArticle.getLikes(),
+                targetArticle.getDislikes()
         );
         articleMapper.updateById(article);
+        map.put("error_message", "success");
+        return map;
+    }
+
+    @Override
+    public Map<String, String> likeBlog(Map<String, String> data) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+
+        Map<String, String> map = new HashMap<>();
+        int articleId = Integer.parseInt(data.get("blog_id"));
+        Article targetArticle = articleMapper.selectById(articleId);
+        if (targetArticle == null) {
+            map.put("error_message", "目标博文不存在或已被删除");
+            return map;
+        }
+
+        QueryWrapper<Likes> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("blog_id", articleId).eq("user_id", user.getId());
+        Likes like = likesMapper.selectOne(queryWrapper);
+        if (like == null) { // 如果并不存在这个点赞关系，直接新建
+            Likes newLike = new Likes(
+                    null,
+                    user.getId(),
+                    articleId,
+                    null
+            );
+            likesMapper.insert(newLike);
+        } else if (like.getStatus()) { // 否则，虽然存在但已经假删，就更新
+            Likes newLike = new Likes(
+                    like.getId(),
+                    like.getUserId(),
+                    like.getBlogId(),
+                    false
+            );
+            likesMapper.updateById(newLike);
+        } else { // 否则，存在且有效，就报错
+            map.put("error_message", "已经点赞该博文");
+            return map;
+        }
+
+        int likes = targetArticle.getLikes() + 1;
+        Article article = new Article(
+                targetArticle.getId(),
+                targetArticle.getTitle(),
+                targetArticle.getTag(),
+                targetArticle.getAuthorId(),
+                targetArticle.getContent(),
+                targetArticle.getCreateTime(),
+                targetArticle.getUpdateTime(),
+                likes,
+                targetArticle.getDislikes()
+        );
+        articleMapper.updateById(article);
+
+        map.put("error_message", "success");
+        return map;
+    }
+
+    @Override
+    public Map<String, String> dislikeBlog(Map<String, String> data) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+
+        Map<String, String> map = new HashMap<>();
+        int articleId = Integer.parseInt(data.get("blog_id"));
+        Article targetArticle = articleMapper.selectById(articleId);
+        if (targetArticle == null) {
+            map.put("error_message", "目标博文不存在或已被删除");
+            return map;
+        }
+
+        QueryWrapper<Dislikes> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("blog_id", articleId).eq("user_id", user.getId());
+        Dislikes dislike = dislikesMapper.selectOne(queryWrapper);
+        if (dislike == null) {
+            Dislikes newDislike = new Dislikes(
+                    null,
+                    user.getId(),
+                    articleId,
+                    null
+            );
+            dislikesMapper.insert(newDislike);
+        } else if (dislike.getStatus()) {
+            Dislikes newDislike = new Dislikes(
+                    dislike.getId(),
+                    dislike.getUserId(),
+                    dislike.getBlogId(),
+                    false
+            );
+            dislikesMapper.updateById(newDislike);
+        } else {
+            map.put("error_message", "已经点踩该博文");
+            return map;
+        }
+
+        int dislikes = targetArticle.getDislikes() + 1;
+        Article article = new Article(
+                targetArticle.getId(),
+                targetArticle.getTitle(),
+                targetArticle.getTag(),
+                targetArticle.getAuthorId(),
+                targetArticle.getContent(),
+                targetArticle.getCreateTime(),
+                targetArticle.getUpdateTime(),
+                targetArticle.getLikes(),
+                dislikes
+        );
+        articleMapper.updateById(article);
+
+        map.put("error_message", "success");
+        return map;
+    }
+
+    @Override
+    public Map<String, String> undoLikeBlog(Map<String, String> data) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+
+        Map<String, String> map = new HashMap<>();
+        int articleId = Integer.parseInt(data.get("blog_id"));
+        Article targetArticle = articleMapper.selectById(articleId);
+        if (targetArticle == null) {
+            map.put("error_message", "目标博文不存在或已被删除");
+            return map;
+        }
+
+        QueryWrapper<Likes> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("blog_id", articleId).eq("user_id", user.getId());
+        Likes like = likesMapper.selectOne(queryWrapper);
+        if (like == null || like.getStatus()) { //如果不存在这个点赞关系，或者存在但已经假删，则报错
+            map.put("error_message", "当前未点赞该博文");
+            return map;
+        } else { // 否则，这条点赞关系存在且有效，直接假删
+            int likes = targetArticle.getLikes() - 1;
+            Article article = new Article(
+                    targetArticle.getId(),
+                    targetArticle.getTitle(),
+                    targetArticle.getTag(),
+                    targetArticle.getAuthorId(),
+                    targetArticle.getContent(),
+                    targetArticle.getCreateTime(),
+                    targetArticle.getUpdateTime(),
+                    likes,
+                    targetArticle.getDislikes()
+            );
+            articleMapper.updateById(article);
+
+            Likes newLike = new Likes(
+                    like.getId(),
+                    like.getUserId(),
+                    like.getBlogId(),
+                    true
+            );
+            likesMapper.updateById(newLike);
+        }
+        map.put("error_message", "success");
+        return map;
+    }
+
+    @Override
+    public Map<String, String> undoDislikeBlog(Map<String, String> data) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+
+        Map<String, String> map = new HashMap<>();
+        int articleId = Integer.parseInt(data.get("blog_id"));
+        Article targetArticle = articleMapper.selectById(articleId);
+        if (targetArticle == null) {
+            map.put("error_message", "目标博文不存在或已被删除");
+            return map;
+        }
+
+        QueryWrapper<Dislikes> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("blog_id", articleId).eq("user_id", user.getId());
+        Dislikes dislike = dislikesMapper.selectOne(queryWrapper);
+        if (dislike == null || dislike.getStatus()) {
+            map.put("error_message", "当前并未点踩该博文");
+            return map;
+        } else {
+            int dislikes = targetArticle.getDislikes() - 1;
+            Article article = new Article(
+                    targetArticle.getId(),
+                    targetArticle.getTitle(),
+                    targetArticle.getTag(),
+                    targetArticle.getAuthorId(),
+                    targetArticle.getContent(),
+                    targetArticle.getCreateTime(),
+                    targetArticle.getUpdateTime(),
+                    targetArticle.getLikes(),
+                    dislikes
+            );
+            articleMapper.updateById(article);
+
+            Dislikes newDislike = new Dislikes(
+                    dislike.getId(),
+                    dislike.getUserId(),
+                    dislike.getBlogId(),
+                    true
+            );
+            dislikesMapper.updateById(newDislike);
+        }
         map.put("error_message", "success");
         return map;
     }

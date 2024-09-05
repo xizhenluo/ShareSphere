@@ -66,7 +66,9 @@ public class PostBlogServiceImpl implements PostBlogService {
                 user.getId(),
                 content,
                 new Date(),
-                new Date()
+                new Date(),
+                0,
+                0
         );
         articleMapper.insert(article);
         map.put("error_message", "success");

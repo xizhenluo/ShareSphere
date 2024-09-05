@@ -23,4 +23,6 @@ public class Article {
     private Date createTime;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Shanghai")
     private Date updateTime;
+    private Integer likes;
+    private Integer dislikes;
 }
