@@ -25,4 +25,6 @@ public class Article {
     private Date updateTime;
     private Integer likes;
     private Integer dislikes;
+    private Integer collects;
+    private Integer seens;
 }

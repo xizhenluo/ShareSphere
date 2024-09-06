@@ -2,12 +2,10 @@ package com.myBlog.backend.service.impl.article;
 
 import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.myBlog.backend.mapper.ArticleMapper;
+import com.myBlog.backend.mapper.CollectMapper;
 import com.myBlog.backend.mapper.DislikesMapper;
 import com.myBlog.backend.mapper.LikesMapper;
-import com.myBlog.backend.pojo.Article;
-import com.myBlog.backend.pojo.Dislikes;
-import com.myBlog.backend.pojo.Likes;
-import com.myBlog.backend.pojo.User;
+import com.myBlog.backend.pojo.*;
 import com.myBlog.backend.service.article.UpdateBlogService;
 import com.myBlog.backend.service.impl.utils.UserDetailsImpl;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +23,8 @@ public class UpdateBlogServiceImpl implements UpdateBlogService {
     private LikesMapper likesMapper;
     @Autowired
     private DislikesMapper dislikesMapper;
+    @Autowired
+    private CollectMapper collectMapper;
 
     @Override
     public Map<String, String> updateBlog(Map<String, String> data) {
@@ -85,7 +85,9 @@ public class UpdateBlogServiceImpl implements UpdateBlogService {
                 targetArticle.getCreateTime(),
                 new Date(),
                 targetArticle.getLikes(),
-                targetArticle.getDislikes()
+                targetArticle.getDislikes(),
+                targetArticle.getCollects(),
+                targetArticle.getSeens()
         );
         articleMapper.updateById(article);
         map.put("error_message", "success");
@@ -141,7 +143,9 @@ public class UpdateBlogServiceImpl implements UpdateBlogService {
                 targetArticle.getCreateTime(),
                 targetArticle.getUpdateTime(),
                 likes,
-                targetArticle.getDislikes()
+                targetArticle.getDislikes(),
+                targetArticle.getCollects(),
+                targetArticle.getSeens()
         );
         articleMapper.updateById(article);
 
@@ -198,7 +202,9 @@ public class UpdateBlogServiceImpl implements UpdateBlogService {
                 targetArticle.getCreateTime(),
                 targetArticle.getUpdateTime(),
                 targetArticle.getLikes(),
-                dislikes
+                dislikes,
+                targetArticle.getCollects(),
+                targetArticle.getSeens()
         );
         articleMapper.updateById(article);
 
@@ -238,7 +244,9 @@ public class UpdateBlogServiceImpl implements UpdateBlogService {
                     targetArticle.getCreateTime(),
                     targetArticle.getUpdateTime(),
                     likes,
-                    targetArticle.getDislikes()
+                    targetArticle.getDislikes(),
+                    targetArticle.getCollects(),
+                    targetArticle.getSeens()
             );
             articleMapper.updateById(article);
 
@@ -286,7 +294,9 @@ public class UpdateBlogServiceImpl implements UpdateBlogService {
                     targetArticle.getCreateTime(),
                     targetArticle.getUpdateTime(),
                     targetArticle.getLikes(),
-                    dislikes
+                    dislikes,
+                    targetArticle.getCollects(),
+                    targetArticle.getSeens()
             );
             articleMapper.updateById(article);
 
@@ -298,6 +308,144 @@ public class UpdateBlogServiceImpl implements UpdateBlogService {
             );
             dislikesMapper.updateById(newDislike);
         }
+        map.put("error_message", "success");
+        return map;
+    }
+
+    @Override
+    public Map<String, String> collectBlog(Map<String, String> data) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+
+        Map<String, String> map = new HashMap<>();
+        int articleId = Integer.parseInt(data.get("blog_id"));
+        Article targetArticle = articleMapper.selectById(articleId);
+        if (targetArticle == null) {
+            map.put("error_message", "目标博文不存在或已被删除");
+            return map;
+        }
+
+        QueryWrapper<Collect> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("blog_id", articleId).eq("user_id", user.getId());
+        Collect collect = collectMapper.selectOne(queryWrapper);
+        if (collect == null) {
+            Collect newCollect = new Collect(
+                    null,
+                    user.getId(),
+                    articleId,
+                    null
+            );
+            collectMapper.insert(newCollect);
+        } else if (collect.getStatus()) {
+            Collect newCollect = new Collect(
+                    collect.getId(),
+                    collect.getUserId(),
+                    collect.getBlogId(),
+                    false
+            );
+            collectMapper.updateById(newCollect);
+        } else {
+            map.put("error_message", "已经取消收藏该博文");
+            return map;
+        }
+
+        int collects = targetArticle.getCollects() + 1;
+        Article article = new Article(
+                targetArticle.getId(),
+                targetArticle.getTitle(),
+                targetArticle.getTag(),
+                targetArticle.getAuthorId(),
+                targetArticle.getContent(),
+                targetArticle.getCreateTime(),
+                targetArticle.getUpdateTime(),
+                targetArticle.getLikes(),
+                targetArticle.getDislikes(),
+                collects,
+                targetArticle.getSeens()
+        );
+        articleMapper.updateById(article);
+
+        map.put("error_message", "success");
+        return map;
+    }
+
+    @Override
+    public Map<String, String> undoCollectBlog(Map<String, String> data) {
+        UsernamePasswordAuthenticationToken authenticationToken =
+                (UsernamePasswordAuthenticationToken) SecurityContextHolder.getContext().getAuthentication();
+        UserDetailsImpl loginUser = (UserDetailsImpl) authenticationToken.getPrincipal();
+        User user = loginUser.getUser();
+
+        Map<String, String> map = new HashMap<>();
+        int articleId = Integer.parseInt(data.get("blog_id"));
+        Article targetArticle = articleMapper.selectById(articleId);
+        if (targetArticle == null) {
+            map.put("error_message", "目标博文不存在或已被删除");
+            return map;
+        }
+
+        QueryWrapper<Collect> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("blog_id", articleId).eq("user_id", user.getId());
+        Collect collect = collectMapper.selectOne(queryWrapper);
+        if (collect == null || collect.getStatus()) { //如果不存在这个点赞关系，或者存在但已经假删，则报错
+            map.put("error_message", "当前未收藏该博文");
+            return map;
+        } else { // 否则，这条收藏关系存在且有效，直接假删
+            int collects = targetArticle.getCollects() - 1;
+            Article article = new Article(
+                    targetArticle.getId(),
+                    targetArticle.getTitle(),
+                    targetArticle.getTag(),
+                    targetArticle.getAuthorId(),
+                    targetArticle.getContent(),
+                    targetArticle.getCreateTime(),
+                    targetArticle.getUpdateTime(),
+                    targetArticle.getLikes(),
+                    targetArticle.getDislikes(),
+                    collects,
+                    targetArticle.getSeens()
+            );
+            articleMapper.updateById(article);
+
+            Collect newCollect = new Collect(
+                    collect.getId(),
+                    collect.getUserId(),
+                    collect.getBlogId(),
+                    true
+            );
+            collectMapper.updateById(newCollect);
+        }
+        map.put("error_message", "success");
+        return map;
+    }
+
+    @Override
+    public Map<String, String> seeBlog(Map<String, String> data) {
+        Map<String, String> map = new HashMap<>();
+        int articleId = Integer.parseInt(data.get("blog_id"));
+        Article targetArticle = articleMapper.selectById(articleId);
+        if (targetArticle == null) {
+            map.put("error_message", "目标博文不存在或已被删除");
+            return map;
+        }
+
+        int seens = targetArticle.getSeens() + 1;
+        Article article = new Article(
+                targetArticle.getId(),
+                targetArticle.getTitle(),
+                targetArticle.getTag(),
+                targetArticle.getAuthorId(),
+                targetArticle.getContent(),
+                targetArticle.getCreateTime(),
+                targetArticle.getUpdateTime(),
+                targetArticle.getLikes(),
+                targetArticle.getDislikes(),
+                targetArticle.getCollects(),
+                seens
+        );
+        articleMapper.updateById(article);
         map.put("error_message", "success");
         return map;
     }

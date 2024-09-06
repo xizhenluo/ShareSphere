@@ -5,6 +5,7 @@ import com.myBlog.backend.mapper.TagMapper;
 import com.myBlog.backend.mapper.UserMapper;
 import com.myBlog.backend.pojo.Article;
 import com.myBlog.backend.service.article.ReadBlogService;
+import com.myBlog.backend.service.article.UpdateBlogService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -19,9 +20,14 @@ public class ReadBlogServiceImpl implements ReadBlogService {
     private TagMapper tagMapper;
     @Autowired
     private UserMapper userMapper;
+    @Autowired
+    private UpdateBlogService updateBlogService;
 
     @Override
     public Map<String, String> readBlog(Map<String, String> data) {
+
+        updateBlogService.seeBlog(data);
+
         int articleId = Integer.parseInt(data.get("blog_id"));
         Article targetArticle = articleMapper.selectById(articleId);
 
@@ -42,6 +48,8 @@ public class ReadBlogServiceImpl implements ReadBlogService {
         String updateTime = targetArticle.getUpdateTime().toString();
         String likes = targetArticle.getLikes().toString();
         String dislikes = targetArticle.getDislikes().toString();
+        String collects = targetArticle.getCollects().toString();
+        String seens = targetArticle.getSeens().toString();
 
 
         resp.put("author_id", authorId);
@@ -53,6 +61,8 @@ public class ReadBlogServiceImpl implements ReadBlogService {
         resp.put("update_time", updateTime);
         resp.put("likes", likes);
         resp.put("dislikes", dislikes);
+        resp.put("collects", collects);
+        resp.put("seens", seens);
         resp.put("error_message", "success");
 
         return resp;

@@ -11,7 +11,7 @@ import java.util.Map;
 
 @RestController
 @CrossOrigin
-public class LikeController {
+public class LikeInfoController {
     @Autowired
     InfoLikesService likesService;
 
@@ -23,5 +23,10 @@ public class LikeController {
     @GetMapping("/blog/dislike/check/")
     public Map<String, String> infoDislikes(@RequestParam Map<String, String> data) {
         return likesService.infoDislikes(data);
+    }
+
+    @GetMapping("/blog/collect/check/")
+    public Map<String, String> infoCollects(@RequestParam Map<String, String> data) {
+        return likesService.infoCollects(data);
     }
 }

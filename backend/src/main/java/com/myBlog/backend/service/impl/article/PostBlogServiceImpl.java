@@ -67,8 +67,10 @@ public class PostBlogServiceImpl implements PostBlogService {
                 content,
                 new Date(),
                 new Date(),
-                0,
-                0
+                null,
+                null,
+                null,
+                null
         );
         articleMapper.insert(article);
         map.put("error_message", "success");

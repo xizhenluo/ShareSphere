@@ -2,6 +2,7 @@ package com.myBlog.backend.controller;
 
 import com.alibaba.fastjson2.JSONObject;
 import com.myBlog.backend.service.article.*;
+import com.myBlog.backend.service.community.collect.GetCollectListService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +13,9 @@ import java.util.Map;
 public class BlogController {
     @Autowired
     private GetListBlogService getListBlogService;
+
+    @Autowired
+    private GetCollectListService getCollectListService;
 
     @Autowired
     private PostBlogService postBlogService;
@@ -68,6 +72,21 @@ public class BlogController {
     @PostMapping("/blog/undodislike/")
     public Map<String, String> undoDislikeBlog(@RequestParam Map<String, String> data) {
         return updateBlogService.undoDislikeBlog(data);
+    }
+
+    @GetMapping("/collect/list/")
+    public String getCollectList(@RequestParam Map<String, String> data) {
+        return getCollectListService.getCollectList(data).toJSONString();
+    }
+
+    @PostMapping("/collect/add/")
+    public Map<String, String> collectBlog(@RequestParam Map<String, String> data) {
+        return updateBlogService.collectBlog(data);
+    }
+
+    @PostMapping("/collect/remove/")
+    public Map<String, String> undoCollectBlog(@RequestParam Map<String, String> data) {
+        return updateBlogService.undoCollectBlog(data);
     }
 
 }

@@ -18,6 +18,7 @@ import NoteView from '../views/user/NoteView.vue'
 import PostView from '../views/user/PostView.vue'
 import ReadingView from '../views/user/ReadingView.vue'
 import UserInfoView from '@/views/user/UserInfoView.vue'
+import MyCollectionView from '@/views/user/MyCollectionView.vue'
 
 import NotFound from '../views/error/NotFound.vue'
 
@@ -59,6 +60,14 @@ const routes = [
     path: '/user/info/',
     name: 'userinfo',
     component: UserInfoView,
+    meta: {
+      requestAuth: true,
+    },
+  },
+  {// 我的收藏
+    path: '/account/collection/',
+    name: 'collection',
+    component: MyCollectionView,
     meta: {
       requestAuth: true,
     },
@@ -162,12 +171,12 @@ router.beforeEach((to, from, next) => { // 在每次通过router进入某个页�
       error() {
         localStorage.removeItem('jwt_token')
         localStorage.removeItem('is_admin')
-        next({name: "login"})
+        next({ name: "login" })
       }
     })
   } else { // 如果jwt_token不存在，则判断目标页面是否需要授权
     if (to.meta.requestAuth && !store.state.account.is_login) { //如果目标页面需要授权而未登录，则跳转到登录页面
-      next({name: "login"})
+      next({ name: "login" })
     } else { //否则，直接跳转到目标页面
       next()
     }

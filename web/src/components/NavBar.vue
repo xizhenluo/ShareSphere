@@ -10,14 +10,30 @@
       <div class="collapse navbar-collapse" id="navbarText">
         <ul class="navbar-nav me-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <router-link :class="route_name == 'home' ? 'nav-link active' : 'nav-link'" :to="{name: 'home'}">首页</router-link>
+            <router-link :class="route_name == 'home' ? 'nav-link active' : 'nav-link'" :to="{name: 'home'}">
+              <font-awesome-icon icon="fa-solid fa-house" style="color: #ffffff;" />
+              首页
+            </router-link>
           </li>
           <li class="nav-item">
-            <router-link :class="route_name == 'new_content' ? 'nav-link active' : 'nav-link'" :to="{name: 'new_content'}">动态</router-link>
+            <router-link :class="route_name == 'new_content' ? 'nav-link active' : 'nav-link'" :to="{name: 'new_content'}">
+              <font-awesome-icon icon="fa-solid fa-eye" style="color: #ffffff;" />
+              动态
+            </router-link>
           </li>
-          <li class="nav-item">
-            <router-link :class="route_name == 'noticeboard' ? 'nav-link active' : 'nav-link'" :to="{name: 'noticeboard'}">公告</router-link>
+          <li class="nav-item" >
+            <router-link :class="route_name == 'noticeboard' ? 'nav-link active' : 'nav-link'" :to="{name: 'noticeboard'}">
+              <font-awesome-icon icon="fa-solid fa-bell" style="color: #ffffff;" />
+              公告
+            </router-link>
           </li>
+          <form class="d-flex" role="search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <button class="btn btn-outline-success text-nowrap" type="submit">
+              <font-awesome-icon icon="fa-solid fa-magnifying-glass" />
+              搜索
+            </button>
+          </form>
           <!-- 上述注意事项：如果要使用表达式，就需要加上:，上述三目运算使得class能够根据情况选择不同的值 -->
         </ul>
 
@@ -28,12 +44,30 @@
               {{ $store.state.account.username }}
             </a>
             <ul class="dropdown-menu">
-              <li><router-link class="dropdown-item" :to="{name: 'info'}">我的空间</router-link></li>
+              <li><router-link class="dropdown-item" :to="{name: 'info'}">
+                <font-awesome-icon icon="fa-solid fa-circle-user" />
+                我的空间
+              </router-link></li>
+              <li><router-link class="dropdown-item" :to="{name: 'collection'}">
+                <font-awesome-icon icon="fa-solid fa-heart" />
+                我的收藏
+              </router-link></li>
               <li><hr class="dropdown-divider"></li>
-              <li v-if="$store.state.account.is_admin === 'true'"><router-link class="dropdown-item" :to="{name: 'userlist'}">用户管理</router-link></li>
-              <li v-if="$store.state.account.is_admin === 'true'"><router-link class="dropdown-item" :to="{name: 'tag'}">标签管理</router-link></li>
+              <li v-if="$store.state.account.is_admin === 'true'"><router-link class="dropdown-item" :to="{name: 'userlist'}">
+                <font-awesome-icon icon="fa-solid fa-users-gear" />
+                用户管理
+              </router-link></li>
+              <li v-if="$store.state.account.is_admin === 'true'"><router-link class="dropdown-item" :to="{name: 'tag'}">
+                <font-awesome-icon icon="fa-solid fa-tags" />
+                标签管理
+              </router-link></li>
               <li><hr class="dropdown-divider"></li>
-              <li><a class="dropdown-item" href="#" @click="logout" :to="{name: 'login'}">退出</a></li>
+              <li>
+                <a class="dropdown-item" href="#" @click="logout" :to="{name: 'login'}">
+                  <font-awesome-icon icon="fa-solid fa-right-to-bracket" />
+                  退出
+                </a>
+              </li>
             </ul>
           </li>
         </ul>
