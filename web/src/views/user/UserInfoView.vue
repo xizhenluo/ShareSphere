@@ -146,7 +146,7 @@
                       </div>
                       <div class="col-8" @click="getBlogInfo(blog)" style="cursor: pointer;">
                         <div class="title">
-                          <span class="border border-primary">{{ blog.tagName }}</span>
+                          <span class="border border-success text-success rounded">{{ blog.tagName }}</span>
                           <span style="font-weight: bold; margin-left: 10px;">{{ blog.title }}</span>
                         </div>
                         <div class="otherinfo">
@@ -326,6 +326,7 @@ export default {
               likes: resp.likes,
               dislikes: resp.dislikes,
               collects: resp.collects,
+              seens: resp.seens,
             }));
             router.push({ name: 'read' });
           }

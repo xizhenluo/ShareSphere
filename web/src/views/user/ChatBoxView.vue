@@ -1,0 +1,288 @@
+<template>
+    <div class="card" style="width: 960px; height: 756px; margin: 45px auto;">
+        <div class="card-body">
+            <div class="row" style="width: 100%; height: 720px;">
+                <div class="col-4">
+                    <div class="card" style="height: 720px; width: 100%; border: none; background-color: #E9E7E6;">
+                        <div class="card-body border-dark border-end boarder-4">
+                            <ul class="nav justify-content-center" role="tablist"
+                                style="width: 100%; background-color: black;">
+                                <li class="nav-item" v-for="(tab, index) in tabs" :key="index">
+                                    <a :href="'#' + tab.label" class="nav-link" data-bs-toggle="tab" :class="{ active: activeTab === index }"
+                                        @click="setActiveTab(index)">
+                                        <font-awesome-icon
+                                            :icon="activeTab === index ? tab.icon_on : tab.icon_off" 
+                                            :style="activeTab === index ? {color: '#95ec69'} : {}"/>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="tab-content">
+                                <div class="container tab-pane active" id="msglist" style="margin-top: 10px;">
+                                    消息列表
+                                </div>
+
+                                <!-- 关注列表 -->
+                                <div class="container tab-pane fade" id="follows"
+                                    style="margin-top: 10px; overflow-y: auto;">
+                                    <table class="table table-sm table-hover table-borderless">
+                                        <tbody>
+                                            <tr v-for="follower of followers" :key="follower.id"
+                                                style="cursor: pointer;" @click="open_chat(follower)">
+                                                <td style="background-color: #E9E7E6;">
+                                                    <div class="user-photo">
+                                                        <img :src="follower.photo" alt="" style="width: 25px;">
+                                                    </div>
+                                                </td>
+                                                <td style=" background-color: #E9E7E6;">{{ follower.username }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                                <!-- 粉丝列表 -->
+                                <div class="container tab-pane fade" id="fans"
+                                    style="margin-top: 10px; overflow-y: auto">
+                                    <table class="table table-sm table-hover table-borderless">
+                                        <tbody>
+                                            <tr v-for="fan of fans" :key="fan.id" style="cursor: pointer;"
+                                                @click="open_chat(fan)">
+                                                <td>
+                                                    <div class="user-photo">
+                                                        <img :src="fan.photo" alt="" style="width: 25px;">
+                                                    </div>
+                                                </td>
+                                                <td>{{ fan.username }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-8">
+                    <div style="text-align: center; height:36px; width:100%;">
+                        <span style="font-weight: bolder; font-size: large;">{{ chatterInfo.username }}</span>
+                        <button type="button" class="btn-close float-end" aria-label="Close"
+                            @click="click_close_btn"></button>
+                    </div>
+
+                    <div class="card"
+                        style="height: 500px; width: 98%; overflow-y: auto; margin: auto 1%; border: none; background-color: #F5F5F5;">
+                        <div class="message-row" v-for="message of messages" :key="message.id"
+                            :class="$store.state.account.id == message.senderId ? 'message-right' : 'message-left'"
+                            style="margin-top: 5px; height:fit-content; width: max-content; display: flex;">
+                            <img :src="chatterInfo.photo" alt="" v-if="chatterInfo.id == message.senderId"
+                                style="width: 60px; height: 60px; margin-top: 0px; border-radius: 50%; margin-right: 5px;">
+                            <div class="text-and-time"
+                                style="height: fit-content; width: fit-content; text-align: right; margin-top: 10px">
+                                <div class="message-text-box" style="height: fit-content; width: 100%;">
+                                    <div class="message-text"
+                                        style="height: fit-content; min-height: 30px; width:fit-content; max-width: 400px; word-wrap: break-word; text-align: left;"
+                                        :class="$store.state.account.id == message.senderId ? 'text_right' : 'text_left'">
+                                        {{ message.content }}
+                                    </div>
+                                </div>
+                                <div class="time" style="clear: both;"
+                                    :class="$store.state.account.id == message.senderId ? 'time_right' : 'time_left'">
+                                    {{ message.sendTime }}
+                                </div>
+                            </div>
+                            <img :src="$store.state.account.photo" alt=""
+                                v-if="$store.state.account.id == message.senderId"
+                                style="width: 60px; height: 60px; margin-top: 0px; border-radius: 50%; margin-left: 5px;">
+                        </div>
+                    </div>
+
+                    <hr class="custom-divider" />
+
+                    <form @submit.prevent="sendMessage" style="height: 108px; width: 100%; margin-top: 20px;">
+                        <textarea v-model="msg" type="text" class="form-control" id="msg"
+                            style="border: none; outline: none; height: 100%;" placeholder="请输入要发送的内容"></textarea>
+                        <button type="submit" class="btn btn-primary float-end" style="margin-top: 15px;">
+                            发送
+                        </button>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+</template>
+
+<script>
+import { useStore } from 'vuex'
+import { ref } from 'vue'
+import $ from 'jquery'
+import router from '@/router/index'
+
+export default {
+    components: {
+    },
+    data() {
+        return {
+            activeTab: 0,
+            tabs: [
+                { label: 'msglist', icon_on: ['fas', 'comment'], icon_off: ['far', 'comment']},
+                { label: 'follows', icon_on: ['fas', 'heart'], icon_off: ['far', 'heart']},
+                { label: 'fans', icon_on: ['fas', 'smile'], icon_off: ['far', 'smile']},
+            ],
+        }
+    },
+    methods: {
+        setActiveTab(index) {
+            this.activeTab = index;
+        }
+    },
+
+    setup() {
+        const store = useStore();
+
+        const followers = ref([]);
+        const fans = ref([]);
+        const messages = ref([]);
+        let chatterInfo = JSON.parse(localStorage.getItem("chatter_info")) || {};
+
+        let msg = ref("");
+
+        const followersList = () => {
+            $.ajax({
+                url: 'http://127.0.0.1:3000/friendship/followers/',
+                type: 'get',
+                headers: {
+                    Authorization: "Bearer " + store.state.account.token,
+                },
+                data: {
+                    user_id: store.state.account.id,
+                },
+                success(resp) {
+                    followers.value = JSON.parse(resp).followers;
+                    // numFollow.value = JSON.parse(resp).numFollow;
+                }
+            })
+        };
+        followersList(); //一进来个人空间，马上要执行一边获取列表
+
+        const fansList = () => {
+            $.ajax({
+                url: 'http://127.0.0.1:3000/friendship/fans/',
+                type: 'get',
+                headers: {
+                    Authorization: "Bearer " + store.state.account.token,
+                },
+                data: {
+                    follow_id: store.state.account.id,
+                },
+                success(resp) {
+                    fans.value = JSON.parse(resp).fans;
+                    // numFan.value = JSON.parse(resp).numFan;
+                }
+            })
+        };
+        fansList();
+
+        const getMessageList = (user) => {
+            $.ajax({
+                url: 'http://127.0.0.1:3000/chat/getlist/',
+                type: 'get',
+                headers: {
+                    Authorization: "Bearer " + store.state.account.token,
+                },
+                async: false,
+                data: {
+                    receiver_id: user.id,
+                },
+                success(resp) {
+                    messages.value = resp;
+                    // numFan.value = JSON.parse(resp).numFan;
+                }
+            })
+        }
+
+        const open_chat = (user) => {
+            localStorage.setItem("chatter_info", JSON.stringify({
+                id: user.id,
+                username: user.username,
+                photo: user.photo,
+                email: user.email,
+                is_admin: user.is_admin,
+            }));
+            getMessageList(chatterInfo);
+        }
+
+        const sendMessage = () => {
+            $.ajax({
+                url: 'http://127.0.0.1:3000/chat/sendmessage/',
+                type: 'post',
+                headers: {
+                    Authorization: "Bearer " + store.state.account.token,
+                },
+                async: false,
+                data: {
+                    receiver_id: chatterInfo.id,
+                    content: msg.value,
+                },
+            })
+            msg.value = "";
+            getMessageList(chatterInfo);
+        }
+
+        const click_close_btn = () => {
+            router.go(-1);
+        }
+
+        return {
+            followers,
+            fans,
+            messages,
+            msg,
+            chatterInfo,
+            click_close_btn,
+            sendMessage,
+            open_chat,
+        }
+    }
+}
+</script>
+
+<style scoped>
+.custom-divider {
+    border: 1px solid black;
+    margin: 5px auto;
+}
+
+.sendmsg :focus {
+    outline: 0;
+}
+
+.message-left {
+    align-self: flex-start;
+}
+
+.message-right {
+    align-self: flex-end;
+}
+
+.text_left {
+    background-color: #FFFFFF;
+    float: left;
+}
+
+.text_right {
+    background-color: #95EC69;
+    float: right;
+}
+
+.time_left {
+    font-size: smaller;
+    float: left;
+}
+
+.time_right {
+    font-size: smaller;
+    float: right;
+}
+</style>

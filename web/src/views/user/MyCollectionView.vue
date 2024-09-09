@@ -67,6 +67,7 @@ export default {
                             likes: resp.likes,
                             dislikes: resp.dislikes,
                             collects: resp.collects,
+                            seens: resp.seens,
                         }));
                         router.push({ name: 'read' });
                     }

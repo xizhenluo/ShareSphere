@@ -18,6 +18,7 @@ import NoteView from '../views/user/NoteView.vue'
 import PostView from '../views/user/PostView.vue'
 import ReadingView from '../views/user/ReadingView.vue'
 import UserInfoView from '@/views/user/UserInfoView.vue'
+import ChatBoxView from '@/views/user/ChatBoxView.vue'
 import MyCollectionView from '@/views/user/MyCollectionView.vue'
 
 import NotFound from '../views/error/NotFound.vue'
@@ -60,6 +61,14 @@ const routes = [
     path: '/user/info/',
     name: 'userinfo',
     component: UserInfoView,
+    meta: {
+      requestAuth: true,
+    },
+  },
+  {// 聊天页面
+    path: '/chatbox/',
+    name: 'chatbox',
+    component: ChatBoxView,
     meta: {
       requestAuth: true,
     },

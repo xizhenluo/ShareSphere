@@ -52,6 +52,10 @@
                 <font-awesome-icon icon="fa-solid fa-heart" />
                 我的收藏
               </router-link></li>
+              <li><router-link class="dropdown-item" :to="{name: 'chatbox'}">
+                <font-awesome-icon icon="fa-solid fa-comments" />
+                聊天室
+              </router-link></li>
               <li><hr class="dropdown-divider"></li>
               <li v-if="$store.state.account.is_admin === 'true'"><router-link class="dropdown-item" :to="{name: 'userlist'}">
                 <font-awesome-icon icon="fa-solid fa-users-gear" />
