@@ -67,10 +67,10 @@
               </router-link></li>
               <li><hr class="dropdown-divider"></li>
               <li>
-                <a class="dropdown-item" href="#" @click="logout" :to="{name: 'login'}">
+                <router-link class="dropdown-item" @click="logout" :to="{name: 'login'}">
                   <font-awesome-icon icon="fa-solid fa-right-to-bracket" />
                   退出
-                </a>
+                </router-link>
               </li>
             </ul>
           </li>

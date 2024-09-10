@@ -46,7 +46,12 @@ public class AccountController {
         return registerService.register(username, password, confirmPassword, email);
     }
 
-    @PostMapping("account/updatepassword/")
+    @PostMapping("/account/update/")
+    public Map<String, String> updateInfo(@RequestParam Map<String, String> data) {
+        return updateService.updateInfo(data);
+    }
+
+    @PostMapping("/account/updatepassword/")
     public Map<String, String> updatePassword(@RequestParam Map<String, String> data) {
         return updateService.updatePassword(data);
     }

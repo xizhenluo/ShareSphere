@@ -4,11 +4,11 @@
       <div class="col-3">
         <div class="card" style="margin-top: 20px;">
           <div class="card-body">
-            <img :src="$store.state.account.photo" alt="" style="width: 100%;">
+            <img :src="$store.state.account.photo" alt="" style="width: 100%; margin-bottom: 10px;">
 
             <div class="container text-center">
               <div class="row">
-                <div class="col">
+                <div class="col border-end">
                   <div class="info">
                     <span style="font-weight: bold;">粉丝</span>
                   </div>
@@ -20,7 +20,7 @@
                   </div>
                   <div class="number">{{ numFollow }}</div>
                 </div>
-                <div class="col">
+                <div class="col border-start">
                   <div class="info">
                     <span style="font-weight: bold;">发帖</span>
                   </div>
@@ -34,14 +34,12 @@
 
 
         <!--关注列表-->
-        <div class="card" style="margin-top: 20px; height: 30%;">
-          <div class="card-header">
+        <div class="card" style="margin-top: 10px; height: 30%;">
+          <div class="card-header" style="height: 40px;">
             <span style="font-size: 130%;">我的关注</span> <!--给文本加上样式需要用span括起来-->
           </div>
-          <div class="card-body">
-            <div data-bs-spy="scroll" data-bs-root-margin="0px 0px -40%" data-bs-smooth-scroll="true"
-              class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0">
-              <table class="table table-sm table-striped table-hover">
+          <div class="card-body" style="height: 100px; overflow-y: auto; margin-top: 0px; margin-bottom: 0px;">
+            <table class="table table-sm table-hover">
                 <tbody> <!--表格的内容体-->
                   <tr v-for="follower of followers" :key="follower.id">
                     <td>
@@ -60,20 +58,16 @@
                   </tr>
                 </tbody>
               </table>
-            </div>
-
           </div>
         </div>
 
         <!--粉丝列表-->
-        <div class="card" style="margin-top: 20px;">
-          <div class="card-header">
+        <div class="card" style="margin-top: 10px; height: 30%;">
+          <div class="card-header" style="height: 40px;">
             <span style="font-size: 130%;">我的粉丝</span> <!--给文本加上样式需要用span括起来-->
           </div>
-          <div class="card-body">
-            <div data-bs-spy="scroll" data-bs-target="#navbar-example2" data-bs-root-margin="0px 0px -40%"
-              data-bs-smooth-scroll="true" class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0">
-              <table class="table table-sm table-striped table-hover">
+          <div class="card-body" style="height: 100px; overflow-y: auto; margin-top: 0px; margin-bottom: 0px;">
+            <table class="table table-sm table-hover">
                 <tbody> <!--表格的内容体-->
                   <tr v-for="fan of fans" :key="fan.id">
                     <td>
@@ -97,8 +91,6 @@
                   </tr>
                 </tbody>
               </table>
-            </div>
-
           </div>
         </div>
 

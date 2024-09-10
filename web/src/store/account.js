@@ -88,12 +88,15 @@ export default {
             })
         },
         logout(context) {
-            localStorage.removeItem("jwt_token");
-            localStorage.removeItem("is_admin");
 
             localStorage.removeItem("user_info");
             localStorage.removeItem("blog_info");
             localStorage.removeItem("notice_info");
+
+            localStorage.removeItem("chatter_info");
+
+            localStorage.removeItem("jwt_token");
+            localStorage.removeItem("is_admin");
 
             context.commit("logout");
         },

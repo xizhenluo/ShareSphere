@@ -4,7 +4,7 @@
       <div class="col-3">
         <div class="card" style="margin-top: 20px;">
           <div class="card-body">
-            <img :src="userInfo.photo" alt="" style="width: 100%;">
+            <img :src="userInfo.photo" alt="" style="width: 100%; margin-bottom: 10px;">
             <div class="container text-center">
               <div class="row">
                 <div class="col">
@@ -42,12 +42,12 @@
         </div>
 
         <!--关注列表-->
-        <div class="card" style="margin-top: 20px;">
-          <div class="card-header">
+        <div class="card" style="margin-top: 10px; height: 28%;">
+          <div class="card-header" style="height: 40px;">
             <span style="font-size: 130%;">他的关注</span> <!--给文本加上样式需要用span括起来-->
           </div>
-          <div class="card-body">
-            <table class="table table-sm table-striped table-hover">
+          <div class="card-body" style="height: 100px; overflow-y: auto; margin-top: 0px; margin-bottom: 0px;">
+            <table class="table table-sm table-hover">
               <tbody> <!--表格的内容体-->
                 <tr v-for="follower of followers" :key="follower.id">
                   <td>
@@ -77,12 +77,12 @@
         </div>
 
         <!--粉丝列表-->
-        <div class="card" style="margin-top: 20px;">
-          <div class="card-header">
+        <div class="card" style="margin-top: 10px; height: 28%;">
+          <div class="card-header" style="height: 40px;">
             <span style="font-size: 130%;">他的粉丝</span> <!--给文本加上样式需要用span括起来-->
           </div>
-          <div class="card-body">
-            <table class="table table-sm table-striped table-hover">
+          <div class="card-body" style="height: 100px; overflow-y: auto; margin-top: 0px; margin-bottom: 0px;">
+            <table class="table table-sm table-hover">
               <tbody> <!--表格的内容体-->
                 <tr v-for="fan of fans" :key="fan.id">
                   <td>

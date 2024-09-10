@@ -8,11 +8,10 @@
                             <ul class="nav justify-content-center" role="tablist"
                                 style="width: 100%; background-color: black;">
                                 <li class="nav-item" v-for="(tab, index) in tabs" :key="index">
-                                    <a :href="'#' + tab.label" class="nav-link" data-bs-toggle="tab" :class="{ active: activeTab === index }"
-                                        @click="setActiveTab(index)">
-                                        <font-awesome-icon
-                                            :icon="activeTab === index ? tab.icon_on : tab.icon_off" 
-                                            :style="activeTab === index ? {color: '#95ec69'} : {}"/>
+                                    <a :href="'#' + tab.label" class="nav-link" data-bs-toggle="tab"
+                                        :class="{ active: activeTab === index }" @click="setActiveTab(index)">
+                                        <font-awesome-icon :icon="activeTab === index ? tab.icon_on : tab.icon_off"
+                                            :style="activeTab === index ? { color: '#95ec69' } : {}" />
                                     </a>
                                 </li>
                             </ul>
@@ -24,10 +23,12 @@
                                 <!-- 关注列表 -->
                                 <div class="container tab-pane fade" id="follows"
                                     style="margin-top: 10px; overflow-y: auto;">
-                                    <table class="table table-sm table-hover table-borderless">
+                                    <table class="table table-sm table-hover table-borderless table-active-bg">
                                         <tbody>
                                             <tr v-for="follower of followers" :key="follower.id"
-                                                style="cursor: pointer;" @click="open_chat(follower)">
+                                                style="cursor: pointer;"
+                                                @click="open_chat(follower), selectRow(follower.id)"
+                                                :class="{ 'table-active': selectedRow === follower.id }">
                                                 <td style="background-color: #E9E7E6;">
                                                     <div class="user-photo">
                                                         <img :src="follower.photo" alt="" style="width: 25px;">
@@ -45,13 +46,14 @@
                                     <table class="table table-sm table-hover table-borderless">
                                         <tbody>
                                             <tr v-for="fan of fans" :key="fan.id" style="cursor: pointer;"
-                                                @click="open_chat(fan)">
-                                                <td>
+                                                @click="open_chat(fan), selectRow(fan.id)"
+                                                :class="{ 'table-active': selectedRow === fan.id }">
+                                                <td style=" background-color: #E9E7E6;">
                                                     <div class="user-photo">
                                                         <img :src="fan.photo" alt="" style="width: 25px;">
                                                     </div>
                                                 </td>
-                                                <td>{{ fan.username }}</td>
+                                                <td style=" background-color: #E9E7E6;">{{ fan.username }}</td>
                                             </tr>
                                         </tbody>
                                     </table>
@@ -75,7 +77,7 @@
                             :class="$store.state.account.id == message.senderId ? 'message-right' : 'message-left'"
                             style="margin-top: 5px; height:fit-content; width: max-content; display: flex;">
                             <img :src="chatterInfo.photo" alt="" v-if="chatterInfo.id == message.senderId"
-                                style="width: 60px; height: 60px; margin-top: 0px; border-radius: 50%; margin-right: 5px;">
+                                style="width: 50px; height: 50px; margin-top: 0px; border-radius: 50%; margin-left:5px; margin-right: 5px;">
                             <div class="text-and-time"
                                 style="height: fit-content; width: fit-content; text-align: right; margin-top: 10px">
                                 <div class="message-text-box" style="height: fit-content; width: 100%;">
@@ -92,7 +94,7 @@
                             </div>
                             <img :src="$store.state.account.photo" alt=""
                                 v-if="$store.state.account.id == message.senderId"
-                                style="width: 60px; height: 60px; margin-top: 0px; border-radius: 50%; margin-left: 5px;">
+                                style="width: 50px; height: 50px; margin-top: 0px; border-radius: 50%; margin-left: 5px; margin-right: 5px;">
                         </div>
                     </div>
 
@@ -126,16 +128,20 @@ export default {
         return {
             activeTab: 0,
             tabs: [
-                { label: 'msglist', icon_on: ['fas', 'comment'], icon_off: ['far', 'comment']},
-                { label: 'follows', icon_on: ['fas', 'heart'], icon_off: ['far', 'heart']},
-                { label: 'fans', icon_on: ['fas', 'smile'], icon_off: ['far', 'smile']},
+                { label: 'msglist', icon_on: ['fas', 'comment'], icon_off: ['far', 'comment'] },
+                { label: 'follows', icon_on: ['fas', 'heart'], icon_off: ['far', 'heart'] },
+                { label: 'fans', icon_on: ['fas', 'smile'], icon_off: ['far', 'smile'] },
             ],
+            selectedRow: null,
         }
     },
     methods: {
         setActiveTab(index) {
             this.activeTab = index;
-        }
+        },
+        selectRow(index) {
+            this.selectedRow = index;
+        },
     },
 
     setup() {
@@ -144,7 +150,13 @@ export default {
         const followers = ref([]);
         const fans = ref([]);
         const messages = ref([]);
-        let chatterInfo = JSON.parse(localStorage.getItem("chatter_info")) || {};
+        const chatterInfo = ref({
+            id: "",
+            username: "",
+            photo: "",
+            email: "",
+            is_admin: false,
+        });
 
         let msg = ref("");
 
@@ -164,7 +176,7 @@ export default {
                 }
             })
         };
-        followersList(); //一进来个人空间，马上要执行一边获取列表
+        followersList();
 
         const fansList = () => {
             $.ajax({
@@ -210,7 +222,8 @@ export default {
                 email: user.email,
                 is_admin: user.is_admin,
             }));
-            getMessageList(chatterInfo);
+            chatterInfo.value = JSON.parse(localStorage.getItem("chatter_info"));
+            getMessageList(user);
         }
 
         const sendMessage = () => {
@@ -222,12 +235,14 @@ export default {
                 },
                 async: false,
                 data: {
-                    receiver_id: chatterInfo.id,
+                    receiver_id: chatterInfo.value.id,
                     content: msg.value,
                 },
             })
             msg.value = "";
-            getMessageList(chatterInfo);
+            getMessageList(chatterInfo.value);
+            // const {ctx: proxy} = getCurrentInstance();
+            // proxy.$forceUpdate();
         }
 
         const click_close_btn = () => {
@@ -244,7 +259,9 @@ export default {
             sendMessage,
             open_chat,
         }
-    }
+    },
+
+
 }
 </script>
 
@@ -284,5 +301,9 @@ export default {
 .time_right {
     font-size: smaller;
     float: right;
+}
+
+.selectedRow {
+    background-color: #C4C4C4;
 }
 </style>
