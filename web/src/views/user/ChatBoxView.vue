@@ -71,7 +71,7 @@
                             @click="click_close_btn"></button>
                     </div>
 
-                    <div class="card"
+                    <div ref="chatbox" class="card"
                         style="height: 500px; width: 98%; overflow-y: auto; margin: auto 1%; border: none; background-color: #F5F5F5;">
                         <div class="message-row" v-for="message of messages" :key="message.id"
                             :class="$store.state.account.id == message.senderId ? 'message-right' : 'message-left'"
@@ -117,7 +117,7 @@
 
 <script>
 import { useStore } from 'vuex'
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import $ from 'jquery'
 import router from '@/router/index'
 
@@ -212,6 +212,7 @@ export default {
                     // numFan.value = JSON.parse(resp).numFan;
                 }
             })
+            scrollToBottom();
         }
 
         const open_chat = (user) => {
@@ -223,7 +224,13 @@ export default {
                 is_admin: user.is_admin,
             }));
             chatterInfo.value = JSON.parse(localStorage.getItem("chatter_info"));
+            store.commit("updateStatus", user.id); //每次点开和chatter的对话，就要更新当前对话界面的id来判断当前是在和谁说话
             getMessageList(user);
+
+            // store.state.chat.socket.send(JSON.stringify({
+            //     event: "start-chatting",
+            //     chatter_id: user.id,
+            // }))
         }
 
         const sendMessage = () => {
@@ -238,6 +245,14 @@ export default {
                     receiver_id: chatterInfo.value.id,
                     content: msg.value,
                 },
+                success(resp) {
+                    if (resp.error_message === 'success') {
+                        store.state.chat.socket.send(JSON.stringify({
+                            event: "send-message",
+                            chatter_id: chatterInfo.value.id,
+                        }))
+                    }
+                }
             })
             msg.value = "";
             getMessageList(chatterInfo.value);
@@ -249,6 +264,49 @@ export default {
             router.go(-1);
         }
 
+        let socket = null;
+        const socketUrl = `ws://127.0.0.1:3000/websocket/${store.state.account.token}/`
+        onMounted(() => {
+            socket = new WebSocket(socketUrl);
+
+            socket.onopen = () => {
+                console.log("connected!");
+                store.commit("updateSocket", socket);
+            }
+
+            socket.onmessage = msg => {
+                const data = JSON.parse(msg.data);
+                console.log(data);
+                if (data.event === 'receive-message') {
+                    if (store.state.chat.status == data.sender_id) {
+                        getMessageList(chatterInfo.value);
+                    } else {
+                        console.log(data.sender_id + "发来新消息");
+                    }
+                }
+            }
+
+            socket.onclose = () => {
+                console.log("disconnected!");
+            }
+
+            scrollToBottom()
+        });
+        onUnmounted(() => {
+            socket.close();
+            store.commit("updateStatus", '');
+        })
+
+        const chatbox = ref(null);
+        const scrollToBottom = () => { //这个函数能让滚动条默认最底端
+            nextTick(() => {
+                const chatElement = chatbox.value;
+                if (chatElement) {
+                    chatElement.scrollTop = chatElement.scrollHeight;
+                }
+            })
+        }
+
         return {
             followers,
             fans,
@@ -258,9 +316,9 @@ export default {
             click_close_btn,
             sendMessage,
             open_chat,
+            chatbox,
         }
     },
-
 
 }
 </script>

@@ -1,5 +1,6 @@
 import { createStore } from 'vuex'
 import ModuleAccount from './account'
+import ModuleChat from './chat'
 
 export default createStore({
   state: {
@@ -12,5 +13,6 @@ export default createStore({
   },
   modules: {
     account: ModuleAccount,
+    chat: ModuleChat,
   }
 })
