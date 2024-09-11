@@ -4,6 +4,7 @@ import com.alibaba.fastjson2.JSONObject;
 import com.myBlog.backend.consumer.utils.JwtAuthentication;
 import com.myBlog.backend.mapper.UserMapper;
 import com.myBlog.backend.pojo.User;
+import com.myBlog.backend.service.community.chat.ChatService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -22,10 +23,16 @@ public class WebSocketServer {
     private Session session = null; //这个session不是验证用的那个session
 
     private static UserMapper userMapper;
+    private static ChatService chatService;
 
     @Autowired
     public void setUserMapper(UserMapper userMapper) {
         WebSocketServer.userMapper = userMapper;
+    }
+
+    @Autowired
+    public void setChatService(ChatService chatService) {
+        WebSocketServer.chatService = chatService;
     }
 
     @OnOpen
@@ -58,12 +65,6 @@ public class WebSocketServer {
         System.out.println("receive message!");
         JSONObject data = JSONObject.parseObject(message);
         String event = data.getString("event");
-//        if ("start-chatting".equals(event)) { //为了防止event为空导致报异常，反过来写
-//            int chatterId = data.getInteger("chatter_id");
-//            startChatting(chatterId);
-//        } else
-//
-//        }
         if ("send-message".equals(event)) { //如果收到发送信息的提示，则需要向接收者发送信息
             int chatterId = data.getInteger("chatter_id");
             sendResult(chatterId);
@@ -81,17 +82,13 @@ public class WebSocketServer {
         this.session.getAsyncRemote().sendText(message);
     }
 
-//    public void startChatting(int chatterId) {
-//        if (users.containsKey(chatterId)) {
-//
-//        }
-//    }
-
     public void sendResult(int chatterId) { //向接收者发送信息
         JSONObject resp = new JSONObject();
-        resp.put("event", "receive-message");
-        resp.put("sender_id", user.getId());
-        if (users.containsKey(chatterId)) { //如果对方在聊天池里，则发个通知过去
+
+        if (users.containsKey(chatterId)) { //如果对方打开了聊天窗口，则发个通知过去
+            resp.put("event", "receive-message");
+            resp.put("sender_id", user.getId());
+            resp.put("sender_username", user.getUsername());
             users.get(chatterId).sendMessage(resp.toJSONString());
         }
     }

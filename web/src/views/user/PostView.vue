@@ -1,5 +1,5 @@
 <template>
-  <ContentField>
+  <ContentField style="margin-top: 10px;">
     <div class="row justify-content-md-center">
       <div class="col-9">
         <form @submit.prevent="postBlog"> <!--prevent阻止默认行为-->
@@ -10,7 +10,7 @@
           </div>
           <div class="mb-3">
             <label for="content" class="form-label">正文</label>
-            <textarea v-model="content" type="text" class="form-control" id="content" rows="10"
+            <textarea v-model="content" type="text" class="form-control" id="content" rows="20"
               placeholder="请输入正文"></textarea>
           </div>
           <div class="mb-3">

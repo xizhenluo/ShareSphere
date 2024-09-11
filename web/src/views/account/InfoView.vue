@@ -36,72 +36,79 @@
         <!--关注列表-->
         <div class="card" style="margin-top: 10px; height: 30%;">
           <div class="card-header" style="height: 40px;">
-            <span style="font-size: 130%;">我的关注</span> <!--给文本加上样式需要用span括起来-->
+            <span style="font-size: 130%;">
+              <font-awesome-icon icon="fa-solid fa-eye" />
+              我的关注
+            </span> <!--给文本加上样式需要用span括起来-->
           </div>
           <div class="card-body" style="height: 100px; overflow-y: auto; margin-top: 0px; margin-bottom: 0px;">
             <table class="table table-sm table-hover">
-                <tbody> <!--表格的内容体-->
-                  <tr v-for="follower of followers" :key="follower.id">
-                    <td>
-                      <div class="user-photo">
-                        <img :src="follower.photo" alt="" style="width: 25px;">
-                      </div>
-                    </td>
-                    <td @click="getUserInfo(follower)" style="cursor: pointer;">{{ follower.username }}</td>
-                    <td style="text-align: end;">
-                      <!-- <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getUserInfo(follower)">查看</button> -->
-                      <button type="button" class="btn btn-outline-danger btn-sm" @click="unFollow(follower)">
-                        <font-awesome-icon icon="fa-solid fa-minus" />
-                        取关
-                      </button> <!---->
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+              <tbody> <!--表格的内容体-->
+                <tr v-for="follower of followers" :key="follower.id">
+                  <td>
+                    <div class="user-photo">
+                      <img :src="follower.photo" alt="" style="width: 25px;">
+                    </div>
+                  </td>
+                  <td @click="getUserInfo(follower)" style="cursor: pointer;">{{ follower.username }}</td>
+                  <td style="text-align: end;">
+                    <!-- <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getUserInfo(follower)">查看</button> -->
+                    <button type="button" class="btn btn-outline-danger btn-sm" @click="unFollow(follower)">
+                      <font-awesome-icon icon="fa-solid fa-minus" />
+                      取关
+                    </button> <!---->
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <!--粉丝列表-->
         <div class="card" style="margin-top: 10px; height: 30%;">
           <div class="card-header" style="height: 40px;">
-            <span style="font-size: 130%;">我的粉丝</span> <!--给文本加上样式需要用span括起来-->
+            <span style="font-size: 130%;">
+              <font-awesome-icon icon="fa-regular fa-face-smile" />
+              我的粉丝
+            </span> <!--给文本加上样式需要用span括起来-->
           </div>
           <div class="card-body" style="height: 100px; overflow-y: auto; margin-top: 0px; margin-bottom: 0px;">
             <table class="table table-sm table-hover">
-                <tbody> <!--表格的内容体-->
-                  <tr v-for="fan of fans" :key="fan.id">
-                    <td>
-                      <div class="user-photo">
-                        <img :src="fan.photo" alt="" style="width: 25px;">
-                      </div>
-                    </td>
-                    <td @click="getUserInfo(fan)" style="cursor: pointer;">{{ fan.username }}</td>
-                    <td style="text-align: end;">
-                      <!-- <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getUserInfo(fan)">查看</button> -->
-                      <button type="button" class="btn btn-outline-danger btn-sm" @click="unFollow(fan)"
-                        v-if="check_follow(fan)">
-                        <font-awesome-icon icon="fa-solid fa-minus" />
-                        取关
-                      </button>
-                      <button type="button" class="btn btn-outline-success btn-sm" @click="addFollow(fan)" v-else>
-                        <font-awesome-icon icon="fa-solid fa-plus" />
-                        回关
-                      </button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
+              <tbody> <!--表格的内容体-->
+                <tr v-for="fan of fans" :key="fan.id">
+                  <td>
+                    <div class="user-photo">
+                      <img :src="fan.photo" alt="" style="width: 25px;">
+                    </div>
+                  </td>
+                  <td @click="getUserInfo(fan)" style="cursor: pointer;">{{ fan.username }}</td>
+                  <td style="text-align: end;">
+                    <!-- <button type="button" class="btn btn-primary btn-sm" style="margin-right: 10px;" @click="getUserInfo(fan)">查看</button> -->
+                    <button type="button" class="btn btn-outline-danger btn-sm" @click="unFollow(fan)"
+                      v-if="check_follow(fan)">
+                      <font-awesome-icon icon="fa-solid fa-minus" />
+                      取关
+                    </button>
+                    <button type="button" class="btn btn-outline-success btn-sm" @click="addFollow(fan)" v-else>
+                      <font-awesome-icon icon="fa-solid fa-plus" />
+                      回关
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
-
-
 
       </div>
 
       <div class="col-9">
         <div class="card" style="margin-top: 20px;">
           <div class="card-header">
-            <span style="font-size: 130%;">我的信息</span>
+            <span style="font-size: 130%;">
+              <font-awesome-icon icon="fa-solid fa-circle-user" />
+              我的信息
+            </span>
             <button type="button" class="btn btn-outline-primary float-end" data-bs-toggle="modal"
               data-bs-target="#update-info">
               <font-awesome-icon icon="fa-solid fa-circle-info" />
@@ -179,8 +186,12 @@
           </div>
 
           <div class="card-body">
-            <div class="info">昵称：{{ $store.state.account.username }}</div>
-            <div class="info">邮箱：{{ $store.state.account.email }}</div>
+            <div class="info"><font-awesome-icon icon="fa-solid fa-signature" />
+              昵称：{{ $store.state.account.username }}
+            </div>
+            <div class="info"><font-awesome-icon icon="fa-regular fa-envelope" />
+              邮箱：{{ $store.state.account.email }}
+            </div>
           </div>
 
         </div>
@@ -208,16 +219,16 @@
                         <div class="col-1">
                           <img :src="$store.state.account.photo" alt="" style="width: 60px;">
                         </div>
-                        <div class="col-8" @click="getBlogInfo(blog)" style="cursor: pointer;">
-                          <div class="title">
-                            <span class="border border-success text-success rounded">{{ blog.tagName }}</span>
+                        <div class="col-8" @click="readBlog(blog)" style="cursor: pointer;">
+                          <div class="title" style="margin-top: 5px;">
+                            <span class="badge rounded-pill text-bg-info">{{ blog.tagName }}</span>
                             <span style="font-weight: bold; margin-left: 10px;">{{ blog.title }}</span>
                           </div>
-                          <div class="otherinfo">
+                          <div class="otherinfo" style="margin-top:5px;">
                             <span>{{ $store.state.account.username }}</span>
                             <span style="font-weight: lighter; margin-left: 10px;">{{ blog.updateTime }}</span>
-                            <font-awesome-icon icon="fa-regular fa-eye" style="margin-left: 10px;" />{{ blog.numSeens
-                            }}
+                            <font-awesome-icon icon="fa-regular fa-eye" style="margin-left: 10px;" />
+                            {{ blog.numSeens }}
                           </div>
                         </div>
                         <div class="col-3">
@@ -230,80 +241,79 @@
                               :data-bs-target="'#remove-blog-' + blog.id">
                               <font-awesome-icon icon="fa-solid fa-trash-can" />
                             </button> <!---->
+                          </div>
 
-
-                            <!--以下是 修改 的弹窗-->
-                            <div class="modal fade" :id="'update-blog-' + blog.id" tabindex="-1">
-                              <div class="modal-dialog modal-xl">
-                                <div class="modal-content">
-                                  <div class="modal-header">
-                                    <h1 class="modal-title fs-5">编辑帖子</h1>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                      aria-label="Close"></button>
+                          <!--以下是 修改 的弹窗-->
+                          <div class="modal fade" :id="'update-blog-' + blog.id" tabindex="-1">
+                            <div class="modal-dialog modal-xl">
+                              <div class="modal-content">
+                                <div class="modal-header">
+                                  <h1 class="modal-title fs-5">编辑帖子</h1>
+                                  <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                  <div class="mb-3">
+                                    <label for="update-blog-title" class="form-label">标题</label>
+                                    <input v-model="blog.title" type="text" class="form-control"
+                                      :id="'update-blog-title' + blog.id" placeholder="请输入标题">
+                                    <!--v-model用来把表格输入的内容绑定到对象上-->
                                   </div>
-                                  <div class="modal-body">
-                                    <div class="mb-3">
-                                      <label for="update-blog-title" class="form-label">标题</label>
-                                      <input v-model="blog.title" type="text" class="form-control"
-                                        :id="'update-blog-title' + blog.id" placeholder="请输入标题">
-                                      <!--v-model用来把表格输入的内容绑定到对象上-->
-                                    </div>
-                                    <div class="mb-3">
-                                      <label for="update-blog-content" class="form-label">正文</label>
-                                      <textarea v-model="blog.content" class="form-control"
-                                        :id="'update-blog-content' + blog.id" rows="10" placeholder="请输入正文"></textarea>
-                                    </div>
-                                    <div class="mb-3">
-                                      <label for="tag" class="form-label">标签</label>
-                                      <select v-model="blog.tag" class="form-select form-sm">
-                                        <!-- <option disabled selected>请选择标签</option> -->
-                                        <option v-for="tag of tags" :key="tag.id" :value="tag.id"
-                                          :selected="blog.tag == tag.id">{{ tag.title }}</option>
-                                      </select>
-                                    </div>
+                                  <div class="mb-3">
+                                    <label for="update-blog-content" class="form-label">正文</label>
+                                    <textarea v-model="blog.content" class="form-control"
+                                      :id="'update-blog-content' + blog.id" rows="10" placeholder="请输入正文"></textarea>
                                   </div>
-
-                                  <div class="modal-footer">
-                                    <div class="error-message">{{ blog.error_message }}</div>
-                                    <button type="button" class="btn btn-primary"
-                                      @click="updateBlog(blog)">确认修改</button> <!--@click=函数名 表示点击该按钮会触发该函数-->
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
-                                      @click="getBloglist">取消</button>
+                                  <div class="mb-3">
+                                    <label for="tag" class="form-label">标签</label>
+                                    <select v-model="blog.tag" class="form-select form-sm">
+                                      <!-- <option disabled selected>请选择标签</option> -->
+                                      <option v-for="tag of tags" :key="tag.id" :value="tag.id"
+                                        :selected="blog.tag == tag.id">{{ tag.title }}</option>
+                                    </select>
                                   </div>
                                 </div>
-                              </div>
-                            </div>
 
-                            <!--以下是 删除 的弹窗-->
-                            <div class="modal fade" :id="'remove-blog-' + blog.id" tabindex="-1">
-                              <div class="modal-dialog">
-                                <div class="modal-content">
-                                  <div class="modal-header">
-                                    <h5 class="modal-title fs-5">警告</h5>
-                                    <button type="button" class="btn-close" data-bs-dismiss="modal"
-                                      aria-label="Close"></button>
-                                  </div>
-                                  <div class="modal-body">
-                                    <p>确认要删除该博文吗？</p>
-                                  </div>
-                                  <div class="modal-footer">
-                                    <div class="error-message">{{ blog.error_message }}</div>
-                                    <button type="button" class="btn btn-primary"
-                                      @click="removeBlog(blog)">确定删除</button>
-                                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
-                                      @click="getBloglist">手滑了</button>
-                                  </div>
+                                <div class="modal-footer">
+                                  <div class="error-message">{{ blog.error_message }}</div>
+                                  <button type="button" class="btn btn-primary" @click="updateBlog(blog)">确认修改</button>
+                                  <!--@click=函数名 表示点击该按钮会触发该函数-->
+                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                                    @click="getBloglist">取消</button>
                                 </div>
                               </div>
                             </div>
                           </div>
+
+                          <!--以下是 删除 的弹窗-->
+                          <div class="modal fade" :id="'remove-blog-' + blog.id" tabindex="-1">
+                            <div class="modal-dialog">
+                              <div class="modal-content">
+                                <div class="modal-header">
+                                  <h5 class="modal-title fs-5">警告</h5>
+                                  <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                    aria-label="Close"></button>
+                                </div>
+                                <div class="modal-body">
+                                  <p>确认要删除该博文吗？</p>
+                                </div>
+                                <div class="modal-footer">
+                                  <div class="error-message">{{ blog.error_message }}</div>
+                                  <button type="button" class="btn btn-primary" @click="removeBlog(blog)">确定删除</button>
+                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                                    @click="getBloglist">手滑了</button>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+
                           <div class="statistic" style="text-align: end;">
                             <font-awesome-icon icon="fa-regular fa-thumbs-up" style="margin-right: 10px;" />{{
-                            blog.numLikes }}
+                              blog.numLikes }}
                             <font-awesome-icon icon="fa-regular fa-thumbs-down" style="margin-right: 10px;" />{{
-                            blog.numDislikes }}
+                              blog.numDislikes }}
                             <font-awesome-icon icon="fa-regular fa-star" style="margin-right: 10px;" />{{
-                            blog.numCollects }}
+                              blog.numCollects }}
                           </div>
                         </div>
 
@@ -495,9 +505,9 @@ export default {
       router.push({ name: 'post' });
     };
 
-    const getBlogInfo = (blog) => {
+    const readBlog = (blog) => {
       $.ajax({
-        url: "http://127.0.0.1:3000/blog/info/",
+        url: "http://127.0.0.1:3000/blog/read/",
         type: "get",
         headers: {
           Authorization: "Bearer " + store.state.account.token,
@@ -673,7 +683,7 @@ export default {
       updatePassword,
 
       getBloglist,
-      getBlogInfo,
+      readBlog,
       removeBlog,
       updateBlog,
       click_post_blog_btn,

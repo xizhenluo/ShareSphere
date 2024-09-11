@@ -2,22 +2,34 @@
     <div class="collection-list">
         <div class="card" style="margin-top: 20px;">
             <div class="card-header">
-                <span style="font-size: 130%;">我的收藏列表</span> <!--给文本加上样式需要用span括起来-->
+                <span style="font-size: 130%;">
+                    <font-awesome-icon icon="fa-solid fa-face-grin-stars" />
+                    我的收藏列表
+                </span> <!--给文本加上样式需要用span括起来-->
             </div>
 
             <div class="card-body">
                 <table class="table table-sm table-striped table-hover">
                     <thead>
-                        <th><font-awesome-icon icon="fa-solid fa-t" />标题</th>
-                        <th><font-awesome-icon icon="fa-solid fa-hourglass-start" />发帖时间</th>
-                        <th><font-awesome-icon icon="fa-solid fa-hourglass-end" />修改时间</th>
+                        <th>
+                            <font-awesome-icon icon="fa-solid fa-t" />
+                            标题
+                        </th>
+                        <th>
+                            <font-awesome-icon icon="fa-solid fa-hourglass-start" />
+                            发帖时间
+                        </th>
+                        <th>
+                            <font-awesome-icon icon="fa-solid fa-hourglass-end" />
+                            修改时间
+                        </th>
                     </thead>
 
                     <tbody>
                         <tr v-for="blog of blogs" :key="blog.id">
-                            <td @click="getBlogInfo(blog)" style="cursor: pointer;">{{ blog.title }}</td>
-                            <td @click="getBlogInfo(blog)" style="cursor: pointer;">{{ blog.createTime }}</td>
-                            <td @click="getBlogInfo(blog)" style="cursor: pointer;">{{ blog.updateTime }}</td>
+                            <td @click="readBlog(blog)" style="cursor: pointer;">{{ blog.title }}</td>
+                            <td @click="readBlog(blog)" style="cursor: pointer;">{{ blog.createTime }}</td>
+                            <td @click="readBlog(blog)" style="cursor: pointer;">{{ blog.updateTime }}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -43,9 +55,9 @@ export default {
 
         let numCollect = ref("");
 
-        const getBlogInfo = (blog) => {
+        const readBlog = (blog) => {
             $.ajax({
-                url: "http://127.0.0.1:3000/blog/info/",
+                url: "http://127.0.0.1:3000/blog/read/",
                 type: "get",
                 headers: {
                     Authorization: "Bearer " + store.state.account.token,
@@ -101,7 +113,7 @@ export default {
             numCollect,
             blogs,
             getCollectList,
-            getBlogInfo,
+            readBlog,
         }
     }
 }

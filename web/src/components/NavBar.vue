@@ -17,7 +17,7 @@
           </li>
           <li class="nav-item">
             <router-link :class="route_name == 'new_content' ? 'nav-link active' : 'nav-link'" :to="{name: 'new_content'}">
-              <font-awesome-icon icon="fa-solid fa-eye" style="color: #ffffff;" />
+              <font-awesome-icon :icon="['fas', 'compass']" style="color: #ffffff;"/>
               动态
             </router-link>
           </li>
@@ -28,7 +28,7 @@
             </router-link>
           </li>
           <form class="d-flex" role="search">
-            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search" >
             <button class="btn btn-outline-success text-nowrap" type="submit">
               <font-awesome-icon icon="fa-solid fa-magnifying-glass" />
               搜索
@@ -45,7 +45,7 @@
             </a>
             <ul class="dropdown-menu">
               <li><router-link class="dropdown-item" :to="{name: 'info'}">
-                <font-awesome-icon icon="fa-solid fa-circle-user" />
+                <font-awesome-icon icon="fa-solid fa-cube" />
                 我的空间
               </router-link></li>
               <li><router-link class="dropdown-item" :to="{name: 'collection'}">
@@ -79,11 +79,13 @@
         <ul class="navbar-nav" v-else>
           <li class="nav-item dropdown">
             <router-link class="nav-link" :to="{name: 'login'}" role="button">
+              <font-awesome-icon icon="fa-solid fa-fingerprint" />
               登录
             </router-link>
           </li>
           <li class="nav-item dropdown">
             <router-link class="nav-link" :to="{name: 'register'}" role="button">
+              <font-awesome-icon icon="fa-solid fa-user-plus" />
               注册
             </router-link>
           </li>

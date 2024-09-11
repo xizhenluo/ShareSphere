@@ -44,7 +44,10 @@
         <!--关注列表-->
         <div class="card" style="margin-top: 10px; height: 28%;">
           <div class="card-header" style="height: 40px;">
-            <span style="font-size: 130%;">他的关注</span> <!--给文本加上样式需要用span括起来-->
+            <span style="font-size: 130%;">
+              <font-awesome-icon icon="fa-solid fa-eye" />
+              他的关注
+            </span> <!--给文本加上样式需要用span括起来-->
           </div>
           <div class="card-body" style="height: 100px; overflow-y: auto; margin-top: 0px; margin-bottom: 0px;">
             <table class="table table-sm table-hover">
@@ -79,7 +82,10 @@
         <!--粉丝列表-->
         <div class="card" style="margin-top: 10px; height: 28%;">
           <div class="card-header" style="height: 40px;">
-            <span style="font-size: 130%;">他的粉丝</span> <!--给文本加上样式需要用span括起来-->
+            <span style="font-size: 130%;">
+              <font-awesome-icon icon="fa-regular fa-face-smile" />
+              他的粉丝
+            </span> <!--给文本加上样式需要用span括起来-->
           </div>
           <div class="card-body" style="height: 100px; overflow-y: auto; margin-top: 0px; margin-bottom: 0px;">
             <table class="table table-sm table-hover">
@@ -116,12 +122,19 @@
       <div class="col-9">
         <div class="card" style="margin-top: 20px;">
           <div class="card-header">
-            <span style="font-size: 130%;">他的信息</span>
+            <span style="font-size: 130%;">
+              <font-awesome-icon icon="fa-solid fa-circle-user" />
+              他的信息
+            </span>
           </div>
 
           <div class="card-body">
-            <div class="info">昵称：{{ userInfo.username }}</div>
-            <div class="info">邮箱：{{ userInfo.email }}</div>
+            <div class="info"><font-awesome-icon icon="fa-solid fa-signature" />
+              昵称：{{ userInfo.username }}
+            </div>
+            <div class="info"><font-awesome-icon icon="fa-regular fa-envelope" />
+              邮箱：{{ userInfo.email }}
+            </div>
           </div>
 
         </div>
@@ -144,16 +157,16 @@
                       <div class="col-1">
                         <img :src="blog.authorPhoto" alt="" style="width: 60px;">
                       </div>
-                      <div class="col-8" @click="getBlogInfo(blog)" style="cursor: pointer;">
-                        <div class="title">
-                          <span class="border border-success text-success rounded">{{ blog.tagName }}</span>
+                      <div class="col-8" @click="readBlog(blog)" style="cursor: pointer;">
+                        <div class="title" style="margin-top: 5px;">
+                          <span class="badge rounded-pill text-bg-info">{{ blog.tagName }}</span>
                           <span style="font-weight: bold; margin-left: 10px;">{{ blog.title }}</span>
                         </div>
-                        <div class="otherinfo">
+                        <div class="otherinfo" style="margin-top: 5px;">
                           <span>{{ blog.authorName }}</span>
                           <span style="font-weight: lighter; margin-left: 10px;">{{ blog.updateTime }}</span>
-                          <font-awesome-icon icon="fa-regular fa-eye" style="margin-left: 10px;" />{{ blog.numSeens
-                            }}
+                          <font-awesome-icon icon="fa-regular fa-eye" style="margin-left: 10px;" />
+                          {{ blog.numSeens }}
                         </div>
                       </div>
                       <div class="col-3">
@@ -164,37 +177,38 @@
                             :data-bs-target="'#remove-blog-' + blog.id">
                             <font-awesome-icon icon="fa-solid fa-trash-can" />
                           </button> <!---->
+                        </div>
 
-                          <!--以下是 删除 的弹窗-->
-                          <div class="modal fade" :id="'remove-blog-' + blog.id" tabindex="-1">
-                            <div class="modal-dialog">
-                              <div class="modal-content">
-                                <div class="modal-header">
-                                  <h5 class="modal-title fs-5">警告</h5>
-                                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                </div>
-                                <div class="modal-body">
-                                  <p>确认要删除该博文吗？</p>
-                                </div>
-                                <div class="modal-footer">
-                                  <div class="error-message">{{ blog.error_message }}</div>
-                                  <button type="button" class="btn btn-primary" @click="removeBlog(blog)">确定删除</button>
-                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
-                                    @click="getBloglist">手滑了</button>
-                                </div>
+                        <!--以下是 删除 的弹窗-->
+                        <div class="modal fade" :id="'remove-blog-' + blog.id" tabindex="-1">
+                          <div class="modal-dialog">
+                            <div class="modal-content">
+                              <div class="modal-header">
+                                <h5 class="modal-title fs-5">警告</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"
+                                  aria-label="Close"></button>
+                              </div>
+                              <div class="modal-body">
+                                <p>确认要删除该博文吗？</p>
+                              </div>
+                              <div class="modal-footer">
+                                <div class="error-message">{{ blog.error_message }}</div>
+                                <button type="button" class="btn btn-primary" @click="removeBlog(blog)">确定删除</button>
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal"
+                                  @click="getBloglist">手滑了</button>
                               </div>
                             </div>
                           </div>
                         </div>
 
                         <div class="statistic" style="text-align: end;">
-                            <font-awesome-icon icon="fa-regular fa-thumbs-up" style="margin-right: 10px;" />{{
+                          <font-awesome-icon icon="fa-regular fa-thumbs-up" style="margin-right: 10px;" />{{
                             blog.numLikes }}
-                            <font-awesome-icon icon="fa-regular fa-thumbs-down" style="margin-right: 10px;" />{{
+                          <font-awesome-icon icon="fa-regular fa-thumbs-down" style="margin-right: 10px;" />{{
                             blog.numDislikes }}
-                            <font-awesome-icon icon="fa-regular fa-star" style="margin-right: 10px;" />{{
+                          <font-awesome-icon icon="fa-regular fa-star" style="margin-right: 10px;" />{{
                             blog.numCollects }}
-                          </div>
+                        </div>
                       </div>
                     </div>
 
@@ -302,9 +316,9 @@ export default {
     };
     getBloglist(); //进来后先根据全局变量存的信息，刷新一遍列表
 
-    const getBlogInfo = (blog) => {
+    const readBlog = (blog) => {
       $.ajax({
-        url: "http://127.0.0.1:3000/blog/info/",
+        url: "http://127.0.0.1:3000/blog/read/",
         type: "get",
         headers: {
           Authorization: "Bearer " + store.state.account.token,
@@ -469,7 +483,7 @@ export default {
 
       getBloglist,
       removeBlog,
-      getBlogInfo,
+      readBlog,
 
       followersList,
       fansList,

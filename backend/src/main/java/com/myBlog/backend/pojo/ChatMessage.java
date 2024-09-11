@@ -20,4 +20,5 @@ public class ChatMessage {
     private String content;
     @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss", timezone = "Asia/Shanghai")
     private Date sendTime;
+    private Boolean isRead;
 }

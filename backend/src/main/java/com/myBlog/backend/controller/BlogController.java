@@ -39,9 +39,14 @@ public class BlogController {
         return postBlogService.postBlog(data);
     }
 
-    @GetMapping("/blog/info/")
+    @GetMapping("/blog/read/")
     public Map<String, String> readBlog(@RequestParam Map<String, String> data) {
         return readBlogService.readBlog(data);
+    }
+
+    @GetMapping("/blog/info/")
+    public Map<String, String> infoBlog(@RequestParam Map<String, String> data) {
+        return readBlogService.infoBlog(data);
     }
 
     @PostMapping("/blog/remove/")

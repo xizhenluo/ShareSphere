@@ -1,4 +1,18 @@
 <template>
+
+    <div class="toast-container position-fixed bottom-0 end-0 p-3">
+        <div ref="toastElement" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true"
+            style="background-color: #FFD1E4;">
+            <div class="d-flex">
+                <div class="toast-body">
+                    <span>{{ reminderContent }}</span>
+                </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    </div>
+
+
     <div class="card" style="width: 960px; height: 756px; margin: 45px auto;">
         <div class="card-body">
             <div class="row" style="width: 100%; height: 720px;">
@@ -7,17 +21,57 @@
                         <div class="card-body border-dark border-end boarder-4">
                             <ul class="nav justify-content-center" role="tablist"
                                 style="width: 100%; background-color: black;">
-                                <li class="nav-item" v-for="(tab, index) in tabs" :key="index">
-                                    <a :href="'#' + tab.label" class="nav-link" data-bs-toggle="tab"
-                                        :class="{ active: activeTab === index }" @click="setActiveTab(index)">
-                                        <font-awesome-icon :icon="activeTab === index ? tab.icon_on : tab.icon_off"
-                                            :style="activeTab === index ? { color: '#95ec69' } : {}" />
+                                <li class="nav-item">
+                                    <a href="#msglist" class="nav-link" data-bs-toggle="tab"
+                                        :class="{ active: activeTab === 0 }" @click="setActiveTab(0)">
+                                        <font-awesome-icon
+                                            :icon="activeTab === 0 ? ['fas', 'comment'] : ['far', 'comment']"
+                                            :style="activeTab === 0 ? { color: '#95ec69' } : { color: '#ffffff' }" />
+                                        <span
+                                            v-if="unreadSenders != undefined && unreadSenders != null && unreadSenders.length > 0"
+                                            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                            {{ numUnreadMessage > 99 ? "99+" : numUnreadMessage }}
+                                        </span>
+                                    </a>
+
+                                </li>
+
+                                <li class="nav-item">
+                                    <a href="#follows" class="nav-link" data-bs-toggle="tab"
+                                        :class="{ active: activeTab === 1 }" @click="setActiveTab(1)">
+                                        <font-awesome-icon :icon="activeTab === 1 ? ['fas', 'eye'] : ['far', 'eye']"
+                                            :style="activeTab === 1 ? { color: '#95ec69' } : { color: '#ffffff' }" />
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a href="#fans" class="nav-link" data-bs-toggle="tab"
+                                        :class="{ active: activeTab === 2 }" @click="setActiveTab(2)">
+                                        <font-awesome-icon :icon="activeTab === 2 ? ['fas', 'smile'] : ['far', 'smile']"
+                                            :style="activeTab === 2 ? { color: '#95ec69' } : { color: '#ffffff' }" />
                                     </a>
                                 </li>
                             </ul>
                             <div class="tab-content">
-                                <div class="container tab-pane active" id="msglist" style="margin-top: 10px;">
-                                    消息列表
+
+                                <!--未读消息列表-->
+                                <div class="container tab-pane fade" id="msglist"
+                                    style="margin-top: 10px; overflow-y: auto;">
+                                    <table class="table table-sm table-hover table-borderless table-active-bg">
+                                        <tbody>
+                                            <tr v-for="unreadSender of unreadSenders" :key="unreadSender.id"
+                                                style="cursor: pointer;"
+                                                @click="open_chat(unreadSender), selectRow(unreadSender.id)"
+                                                :class="{ 'table-active': selectedRow === unreadSender.id }">
+                                                <td style="background-color: #E9E7E6;">
+                                                    <div class="user-photo">
+                                                        <img :src="unreadSender.photo" alt="" style="width: 25px;">
+                                                    </div>
+                                                </td>
+                                                <td style=" background-color: #E9E7E6;">{{ unreadSender.username }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
 
                                 <!-- 关注列表 -->
@@ -100,7 +154,8 @@
 
                     <hr class="custom-divider" />
 
-                    <form @submit.prevent="sendMessage" style="height: 108px; width: 100%; margin-top: 20px;">
+                    <form @submit.prevent="sendMessage" style="height: 108px; width: 100%; margin-top: 20px;"
+                        v-show="ischatting">
                         <textarea v-model="msg" type="text" class="form-control" id="msg"
                             style="border: none; outline: none; height: 100%;" placeholder="请输入要发送的内容"></textarea>
                         <button type="submit" class="btn btn-primary float-end" style="margin-top: 15px;">
@@ -120,6 +175,7 @@ import { useStore } from 'vuex'
 import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import $ from 'jquery'
 import router from '@/router/index'
+import { Toast } from 'bootstrap'
 
 export default {
     components: {
@@ -127,11 +183,6 @@ export default {
     data() {
         return {
             activeTab: 0,
-            tabs: [
-                { label: 'msglist', icon_on: ['fas', 'comment'], icon_off: ['far', 'comment'] },
-                { label: 'follows', icon_on: ['fas', 'heart'], icon_off: ['far', 'heart'] },
-                { label: 'fans', icon_on: ['fas', 'smile'], icon_off: ['far', 'smile'] },
-            ],
             selectedRow: null,
         }
     },
@@ -146,6 +197,9 @@ export default {
 
     setup() {
         const store = useStore();
+        const ischatting = ref(false);
+        const reminderContent = ref('');
+        const toastElement = ref(null);
 
         const followers = ref([]);
         const fans = ref([]);
@@ -157,6 +211,8 @@ export default {
             email: "",
             is_admin: false,
         });
+        const unreadSenders = ref([]);
+        const numUnreadMessage = ref(null);
 
         let msg = ref("");
 
@@ -196,7 +252,7 @@ export default {
         };
         fansList();
 
-        const getMessageList = (user) => {
+        const getMessageList = (user) => { //获取最新消息列表时，同时把所有信息标为已读
             $.ajax({
                 url: 'http://127.0.0.1:3000/chat/getlist/',
                 type: 'get',
@@ -209,13 +265,14 @@ export default {
                 },
                 success(resp) {
                     messages.value = resp;
-                    // numFan.value = JSON.parse(resp).numFan;
                 }
             })
             scrollToBottom();
+            readMessage(user);
         }
 
-        const open_chat = (user) => {
+        const open_chat = (user) => { //点击一个用户打开对话框时，一方面把用户信息存入localstorage，同时更新chat.status，并且获取最新消息列表和未读消息列表
+            ischatting.value = true;
             localStorage.setItem("chatter_info", JSON.stringify({
                 id: user.id,
                 username: user.username,
@@ -226,11 +283,7 @@ export default {
             chatterInfo.value = JSON.parse(localStorage.getItem("chatter_info"));
             store.commit("updateStatus", user.id); //每次点开和chatter的对话，就要更新当前对话界面的id来判断当前是在和谁说话
             getMessageList(user);
-
-            // store.state.chat.socket.send(JSON.stringify({
-            //     event: "start-chatting",
-            //     chatter_id: user.id,
-            // }))
+            getUnreadSenderList();
         }
 
         const sendMessage = () => {
@@ -256,8 +309,35 @@ export default {
             })
             msg.value = "";
             getMessageList(chatterInfo.value);
-            // const {ctx: proxy} = getCurrentInstance();
-            // proxy.$forceUpdate();
+        }
+
+        const readMessage = (user) => {
+            $.ajax({
+                url: 'http://127.0.0.1:3000/chat/read/',
+                type: 'post',
+                headers: {
+                    Authorization: "Bearer " + store.state.account.token,
+                },
+                async: false,
+                data: {
+                    sender_id: user.id,
+                },
+            })
+        }
+
+        const getUnreadSenderList = () => {
+            $.ajax({
+                url: 'http://127.0.0.1:3000/chat/getunreadlist/',
+                type: 'get',
+                headers: {
+                    Authorization: "Bearer " + store.state.account.token,
+                },
+                async: false,
+                success(resp) {
+                    numUnreadMessage.value = JSON.parse(resp).num_unread_messages;
+                    unreadSenders.value = JSON.parse(resp).unread_senders;
+                }
+            })
         }
 
         const click_close_btn = () => {
@@ -272,16 +352,18 @@ export default {
             socket.onopen = () => {
                 console.log("connected!");
                 store.commit("updateSocket", socket);
+                getUnreadSenderList();
             }
 
             socket.onmessage = msg => {
                 const data = JSON.parse(msg.data);
-                console.log(data);
+                // console.log(data);
                 if (data.event === 'receive-message') {
-                    if (store.state.chat.status == data.sender_id) {
+                    if (store.state.chat.status == data.sender_id) { //如果接收者恰好在当前对话，则刷新消息列表，于是变为已读
                         getMessageList(chatterInfo.value);
-                    } else {
-                        console.log(data.sender_id + "发来新消息");
+                    } else { //否则，弹窗提示，默认未读，同时查询未读消息
+                        showToast(data.sender_username);
+                        getUnreadSenderList();
                     }
                 }
             }
@@ -307,16 +389,27 @@ export default {
             })
         }
 
+        const showToast = message => {
+            reminderContent.value = message + "发来了一条新消息";
+            const toastInstance = new Toast(toastElement.value);
+            toastInstance.show();
+        }
+
         return {
             followers,
             fans,
             messages,
+            unreadSenders,
             msg,
             chatterInfo,
             click_close_btn,
             sendMessage,
             open_chat,
             chatbox,
+            ischatting,
+            toastElement,
+            reminderContent,
+            numUnreadMessage
         }
     },
 
