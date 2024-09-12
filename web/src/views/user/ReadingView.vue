@@ -18,7 +18,8 @@
         </div>
 
 
-        <div class="content">{{ blogInfo.content }}</div>
+        <div class="content" v-html="blogInfo.content">
+        </div>
 
         <div class="button-container" style="text-align: end;">
 

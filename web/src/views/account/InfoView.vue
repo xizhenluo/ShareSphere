@@ -261,8 +261,9 @@
                                   </div>
                                   <div class="mb-3">
                                     <label for="update-blog-content" class="form-label">正文</label>
-                                    <textarea v-model="blog.content" class="form-control"
-                                      :id="'update-blog-content' + blog.id" rows="10" placeholder="请输入正文"></textarea>
+                                    <WangEditor v-model:content="blog.content" :id="'update-blog-content' + blog.id"/>
+                                    <!-- <textarea v-model="blog.content" class="form-control"
+                                      :id="'update-blog-content' + blog.id" rows="10" placeholder="请输入正文"></textarea> -->
                                   </div>
                                   <div class="mb-3">
                                     <label for="tag" class="form-label">标签</label>
@@ -340,10 +341,12 @@ import $ from 'jquery'
 import { Modal } from 'bootstrap/dist/js/bootstrap' // 用于输入完成后自动关闭悬浮窗
 import router from '../../router/index'
 
+import WangEditor from '@/components/WangEditor.vue'
+
 
 export default {
   components: {
-
+    WangEditor,
   },
   setup() {
 

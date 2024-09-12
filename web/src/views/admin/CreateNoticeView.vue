@@ -10,8 +10,7 @@
                     </div>
                     <div class="mb-3">
                         <label for="content" class="form-label">正文</label>
-                        <textarea v-model="content" type="text" class="form-control" id="content" rows="10"
-                            placeholder="请输入公告的内容"></textarea>
+                        <WangEditor v-model:content="content" />
                     </div>
                     <div class="error-message">{{ error_message }}</div>
                     <button type="submit" class="btn btn-primary">发布</button>
@@ -26,6 +25,7 @@
 
 <script>
 import ContentField from '../../components/ContentField.vue'
+import WangEditor from '@/components/WangEditor.vue';
 import $ from 'jquery';
 import { useStore } from 'vuex';
 import { ref } from 'vue';
@@ -34,6 +34,7 @@ import router from '../../router/index'
 export default {
     components: {
         ContentField,
+        WangEditor,
     },
 
     setup() {
