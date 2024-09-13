@@ -208,7 +208,7 @@
             </button>
           </div>
 
-          <div class="card-body">
+          <div class="card-body" style="overflow-y: auto;">
             <div data-bs-spy="scroll" data-bs-target="#navbar-example2" data-bs-root-margin="0px 0px -40%"
               data-bs-smooth-scroll="true" class="scrollspy-example bg-body-tertiary p-3 rounded-2" tabindex="0">
               <table class="table table-striped table-hover">
@@ -262,8 +262,6 @@
                                   <div class="mb-3">
                                     <label for="update-blog-content" class="form-label">正文</label>
                                     <WangEditor v-model:content="blog.content" :id="'update-blog-content' + blog.id"/>
-                                    <!-- <textarea v-model="blog.content" class="form-control"
-                                      :id="'update-blog-content' + blog.id" rows="10" placeholder="请输入正文"></textarea> -->
                                   </div>
                                   <div class="mb-3">
                                     <label for="tag" class="form-label">标签</label>

@@ -21,7 +21,7 @@
 
 <style>
 body {
-  background-image: url("@/assets/images/background.png"); /* @表示/src目录 */
+  background-image: url("@/assets/images/background.jpg"); /* @表示/src目录 */
   background-size: cover; /* 设置100%填充 */
 }
 </style>

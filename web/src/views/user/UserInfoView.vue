@@ -148,7 +148,7 @@
             </span> <!--给文本加上样式需要用span括起来-->
           </div>
 
-          <div class="card-body">
+          <div class="card-body" style="overflow-y: auto;">
             <table class="table table-striped table-hover">
               <tbody> <!--表格的内容体-->
                 <tr v-for="blog of blogs" :key="blog.id">

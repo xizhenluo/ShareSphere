@@ -2,16 +2,21 @@
   <div class="note" v-if="noticeInfo">
     <div class="card" style="margin-top: 20px;">
       <div class="card-header">
-        <span style="font-size: 130%;">{{ noticeInfo.title }}</span> <!--给文本加上样式需要用span括起来-->
-        <button type="button" class="btn btn-primary float-end" @click="click_exit_btn">
+        <button type="button" class="btn float-end" @click="click_exit_btn">
           <font-awesome-icon icon="fa-solid fa-backward" />
         </button>
       </div>
 
       <div class="card-body">
-        <div class="author">{{ noticeInfo.admin_name }}</div>
-        <div class="createtime">{{ noticeInfo.createtime }}</div>
-        <div class="content">{{ noticeInfo.content }}</div>
+        <div class="title" style="text-align: center">
+          <span style="font-size: 130%; font-weight: bold;">{{ noticeInfo.title }}</span> <!--给文本加上样式需要用span括起来-->
+        </div>
+        <div class="infomation" style="text-align: center">
+          <span style="font-size: 80%; font-weight: lighter; text-align: center;">
+            发布于：{{ noticeInfo.createtime }} 作者：{{ noticeInfo.admin_name }}
+          </span>
+        </div>
+        <div class="content" v-html="noticeInfo.content"></div>
       </div>
     </div>
   </div>
@@ -31,7 +36,7 @@ export default {
     let noticeInfo = JSON.parse(localStorage.getItem("notice_info")) || {};
 
     const click_exit_btn = () => {
-      router.push({ name: 'noticeboard' });
+      router.go(-1);
     };
 
     return {

@@ -20,6 +20,7 @@ import ReadingView from '../views/user/ReadingView.vue'
 import UserInfoView from '@/views/user/UserInfoView.vue'
 import ChatBoxView from '@/views/user/ChatBoxView.vue'
 import MyCollectionView from '@/views/user/MyCollectionView.vue'
+import SearchingView from '@/views/user/SearchingView.vue'
 
 import NotFound from '../views/error/NotFound.vue'
 
@@ -49,6 +50,14 @@ const routes = [
       requestAuth: false,
     },
   },
+    {// 搜索结果
+      path: '/search/',
+      name: 'search',
+      component: SearchingView,
+      meta: {
+        requestAuth: true,
+      },
+    },
   {// 个人空间
     path: '/account/info/',
     name: 'info',

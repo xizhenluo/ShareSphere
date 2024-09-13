@@ -6,4 +6,5 @@ import java.util.Map;
 
 public interface GetListBlogService {
     JSONObject getListBlog(Map<String, String> data);
+    JSONObject getFollowListBlog();
 }

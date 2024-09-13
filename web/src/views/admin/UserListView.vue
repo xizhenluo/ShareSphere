@@ -16,7 +16,7 @@
               <th>操作</th>
             </tr>
           </thead>
-          <tbody class="table-group-divider"> <!--表格的内容体-->
+          <tbody class="table-group-divider" style="overflow-y: auto;"> <!--表格的内容体-->
             <tr v-for="user of users" :key="user.id">
               <td data-bs-toggle="modal" :data-bs-target="'#getinfo-' + user.id" style="cursor: pointer;">{{ user.id }}
               </td>

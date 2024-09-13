@@ -1,6 +1,6 @@
 <template>
   <div class="tag-list">
-    <div class="card" style="margin-top: 20px;">
+    <div class="card" style="margin-top: 20px; height: 740px;">
       <div class="card-header">
         <span style="font-size: 130%;">标签分类</span> <!--给文本加上样式需要用span括起来-->
         <button type="button" class="btn btn-outline-primary float-end" v-if="$store.state.account.is_admin === 'true'"
@@ -51,7 +51,7 @@
               <th><font-awesome-icon icon="fa-solid fa-wrench" />操作</th>
             </tr>
           </thead>
-          <tbody class="table-group-divider"> <!--表格的内容体-->
+          <tbody class="table-group-divider" style="overflow-y: auto;"> <!--表格的内容体-->
             <tr v-for="tag of tags" :key="tag.id">
               <td>{{ tag.id }}</td>
               <td>{{ tag.title }}</td>

@@ -34,6 +34,11 @@ public class BlogController {
         return getListBlogService.getListBlog(data).toJSONString();
     }
 
+    @GetMapping("/blog/getfollowlist/")
+    public String getFollowListBlog() {
+        return getListBlogService.getFollowListBlog().toJSONString();
+    }
+
     @PostMapping("/blog/post/")
     public Map<String, String> postBlog(@RequestParam Map<String, String> data){
         return postBlogService.postBlog(data);

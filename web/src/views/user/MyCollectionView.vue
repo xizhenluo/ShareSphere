@@ -1,6 +1,6 @@
 <template>
     <div class="collection-list">
-        <div class="card" style="margin-top: 20px;">
+        <div class="card" style="margin-top: 20px; height: 740px;">
             <div class="card-header">
                 <span style="font-size: 130%;">
                     <font-awesome-icon icon="fa-solid fa-face-grin-stars" />
@@ -25,7 +25,7 @@
                         </th>
                     </thead>
 
-                    <tbody>
+                    <tbody style="overflow-y: auto;">
                         <tr v-for="blog of blogs" :key="blog.id">
                             <td @click="readBlog(blog)" style="cursor: pointer;">{{ blog.title }}</td>
                             <td @click="readBlog(blog)" style="cursor: pointer;">{{ blog.createTime }}</td>
@@ -121,7 +121,7 @@ export default {
 
 <style scoped>
 div.collection-list {
-    width: 80vw;
+    width: 50vw;
     /* 60%的浏览器宽度 */
     /* 注意这是在css中，所以必须带分号; */
     height: 70vh;

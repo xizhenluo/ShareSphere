@@ -98,6 +98,8 @@ export default {
             localStorage.removeItem("jwt_token");
             localStorage.removeItem("is_admin");
 
+            localStorage.removeItem("keyword");
+
             context.commit("logout");
         },
     },

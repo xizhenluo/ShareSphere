@@ -1,6 +1,6 @@
 <template>
   <div class="notice-list">
-    <div class="card" style="margin-top: 20px;">
+    <div class="card" style="margin-top: 20px; height: 740px;">
       <div class="card-header">
         <span style="font-size: 130%;">公告栏</span> <!--给文本加上样式需要用span括起来-->
         <button type="button" class="btn btn-outline-primary float-end" @click="click_create_btn"
@@ -20,7 +20,7 @@
               <th><font-awesome-icon icon="fa-solid fa-wrench" />操作</th>
             </tr>
           </thead>
-          <tbody class="table-group-divider"> <!--表格的内容体-->
+          <tbody class="table-group-divider" style="overflow-y: auto;"> <!--表格的内容体-->
             <tr v-for="note of notes" :key="note.id">
               <td @click="getNoticeInfo(note)" style="cursor: pointer;">{{ note.adminId }}</td>
               <td @click="getNoticeInfo(note)" style="cursor: pointer;">{{ note.title }}</td>
@@ -154,7 +154,7 @@ export default {
 
 <style scoped>
 div.notice-list {
-  width: 80vw;
+  width: 50vw;
   /* 60%的浏览器宽度 */
   /* 注意这是在css中，所以必须带分号; */
   height: 70vh;
